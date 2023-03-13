@@ -1,0 +1,17 @@
+/* Search Input */
+.component{
+    width: 100%;
+}
+
+.slogan{
+    font-size: 14px;
+    font-style: italic;
+    width: 350px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    /* transition: 2s; */
+    animation: slogan-animation var(--slogan-time) ease-in-out infinite alternate;
+   
+}
+
+
