@@ -96,7 +96,7 @@ const { createApp } = Vue
           </div>
           <div class="groupIcon" style="color:#fff;font-size: 28px;display: flex;justify-content: space-around;padding: 0 30px;">
             <a :href="links.favorites"><i class="bi bi-suit-heart"></i></a>
-            <a :href="links.favorites"><i class="bi bi-basket2"></i></a>
+            <i class="bi bi-basket2" type="button" data-bs-toggle="offcanvas" data-bs-target="#drawerCart" aria-controls="drawerCart"></i>
             <a :href="links.favorites"><i class="bi bi-person"></i></a>
           </div>
         </div>
@@ -145,10 +145,11 @@ const { createApp } = Vue
           </div>
         </div>
       </div>
-      <div class="offcanvas offcanvas-end show" :class="{show:isVisibleCart}" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions" aria-labelledby="offcanvasWithBothOptionsLabel">
+      <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="drawerCart" aria-labelledby="offcanvasWithBothOptionsLabel">
+      
         <div class="offcanvas-header">
           <h4 class="offcanvas-title" id="offcanvasWithBothOptionsLabel" style="color: #222222;font-size: 16px;font-weight: 600;">GIỎ HÀNG</h4>
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"  @click="isVisibleCart=false"></button>
         </div>
         <div class="offcanvas-body">
           <div class="list_products">
@@ -183,7 +184,8 @@ const { createApp } = Vue
             <button type="button" class="btn" style="width: 100%;margin-top: 10%;padding: 3% 0;background-color: #9c8350;color: #fff;"><span>Thanh toán</span></button>
           </div>
         </div>
-      </div>x
+
+      </div>
     </div>
       `,
         props:{
@@ -296,6 +298,7 @@ const { createApp } = Vue
             console.log(key);
           },
           buttonAdd(product){
+            console.log(product.qty);
             product.qty++;
             console.log(product.qty);
           },
@@ -310,6 +313,90 @@ const { createApp } = Vue
 
           this.timeChanges()     
       },
+      }
+
+      ,FooterComponent:{
+        template:`
+        <div id="footer">
+      <div class="footer_container">
+        <div style="width: 90%;">
+          <div style="width: 100%;border-bottom: 1px solid #c4c4c4;margin-bottom: 20px;">
+            <div class="row">
+              <div class="col-md-4">
+                <img src="./assets/img/logo.webp" alt="" style="width: 100%;margin-bottom: 50px;">
+                <div style="display: flex; justify-content: left;margin-bottom: 20px;">
+                  <i class="fa-solid fa-location-dot" style="color:#9c8350;"></i>
+                  <span><strong>Trụ sở:</strong> Tầng 6 - Tòa nhà Ladeco - 266 Đội Cấn Phường Liễu Giai - Quận Ba Đình - TP Hà Nội</span>
+                </div>
+                <div style="display: flex; justify-content: left;margin-bottom: 20px;">
+                  <i class="fa-regular fa-headset" style="color:#9c8350;"></i>
+                  <span><strong>Tổng đài: </strong>19006750</span>
+                </div>
+                <div style="display: flex; justify-content: left;margin-bottom: 20px;">
+                  <i class="fa-solid fa-envelope" style="color:#9c8350;"></i>
+                  <span><strong>Email: </strong>support@stationery.vn</span>
+                </div>
+              </div>
+              <div class="col-md-8" style="padding-left: 80px;">
+                <div class="row">
+                  <div class="col-md-4 footer-column">
+                    <span class="title">TÌM HIỂU THÊM</span>
+                    <a :href="links.home">Trang chủ</a>
+                    <a :href="links.aboutUs">Giới thiệu</a>
+                    <a :href="links.allProducts">Sản phẩm</a>
+                    <a :href="links.news">Tin tức</a>
+                  </div>
+                  <div class="col-md-4 footer-column">
+                    <span class="title">HỖ TRỢ KHÁCH HÀNG</span>
+                    <a :href="links.contact">Liên hệ</a>
+                  </div>
+                  <div class="col-md-4 footer-column">
+                    <span class="title">THEO DÕI CHÚNG TÔI</span>
+                    <div style="display: flex;justify-content: space-around;">
+                      <a href=""><i class="fa-brands fa-facebook" style="font-size: 30px;color: #9c8350;"></i></a>
+                      <a href=""><i class="fa-brands fa-twitter" style="font-size: 30px;color: #9c8350;"></i></a>
+                      <a href=""><i class="fa-brands fa-instagram" style="font-size: 30px;color: #9c8350;"></i></a>
+                      <a href=""><i class="fa-brands fa-youtube" style="font-size: 30px;color: #9c8350;"></i></a>
+                    </div>
+                    <span class="title">PHƯƠNG THỨC THANH TOÁN</span>
+                    <div style="background-color: #fff;display: flex;justify-content: space-around;border-radius: 100px;padding: 0 10px;">
+                      <img src="./assets/img/logo_acb.svg" alt="">
+                      <img src="./assets/img/logo_msb.svg" alt="">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="width: 100%;display: flex;justify-content: center;align-items: center;">
+            <span style="text-align: center;font-size: 14px;">&copy Bản quyền thuộc về <span style="color: #9c8350;">KDK</span> Team</span>
+          </div>
+
+        </div>
+        
+      </div>
+    </div>
+        `
+        ,
+        props:{
+          path:{
+            type:String,
+            default:""
+          },
+        }
+        ,
+        data:function(){
+          return{
+            links:{
+              home:this.path+'./index.html',
+              aboutUs:this.path+'./contact.html',
+              allProducts:this.path+'./allProducts.html',
+              news:this.path+'./news.html',
+              contact:this.path+'./contact.html',
+              
+            }
+          }
+        }
       }
       
     
