@@ -4,14 +4,28 @@
     
 </head>
 <body>
-
+    <script>
+        function addLink(path){
+        if(!path) path="";
+          var head = document.getElementsByTagName('head')[0];
+          
+          var div = document.createElement('div');
+          div.innerHTML=`
+          <link href="`+path+`./assets/component/style_footer.css" rel="stylesheet">
+          `
+          head.innerHTML+=div.innerHTML;
+      }
+    </script>
+    <?php
+    echo '<script type="text/javascript">addLink("'.$path.'");</script>';
+    ?>
     <div id="footer">
         <div class="footer_container">
             <div style="width: 90%;">
                 <div style="width: 100%;border-bottom: 1px solid #c4c4c4;margin-bottom: 20px;">
                 <div class="row">
                     <div class="col-md-4">
-                    <img src="./assets/img/logo.webp" alt="" style="width: 100%;margin-bottom: 50px;">
+                    <img alt="" style="width: 100%;margin-bottom: 50px;" class="logo">
                     <div style="display: flex; justify-content: left;margin-bottom: 20px;">
                         <i class="fa-solid fa-location-dot" style="color:#9c8350;"></i>
                         <span><strong>Trụ sở:</strong> Tầng 6 - Tòa nhà Ladeco - 266 Đội Cấn Phường Liễu Giai - Quận Ba Đình - TP Hà Nội</span>
@@ -29,18 +43,18 @@
                     <div class="row">
                         <div class="col-md-4 footer-column">
                         <span class="title">TÌM HIỂU THÊM</span>
-                        <a :href="links.home">Trang chủ</a>
-                        <a :href="links.aboutUs">Giới thiệu</a>
-                        <a :href="links.allProducts">Sản phẩm</a>
-                        <a :href="links.news">Tin tức</a>
+                        <a href="<?php echo $links['home']?>">Trang chủ</a>
+                        <a href="<?php echo $links['aboutUs']?>">Giới thiệu</a>
+                        <a href="<?php echo $links['allProducts']?>">Sản phẩm</a>
+                        <a href="<?php echo $links['news']?>">Tin tức</a>
                         </div>
                         <div class="col-md-4 footer-column">
                         <span class="title">HỖ TRỢ KHÁCH HÀNG</span>
-                        <a :href="links.contact">Liên hệ</a>
+                        <a href="<?php echo $links['contact']?>">Liên hệ</a>
                         </div>
                         <div class="col-md-4 footer-column">
                         <span class="title">THEO DÕI CHÚNG TÔI</span>
-                        <div style="display: flex;justify-content: space-around;">
+                        <div style="display: flex;justify-content: space-around;" class="socials">
                             <a href=""><i class="fa-brands fa-facebook" style="font-size: 30px;color: #9c8350;"></i></a>
                             <a href=""><i class="fa-brands fa-twitter" style="font-size: 30px;color: #9c8350;"></i></a>
                             <a href=""><i class="fa-brands fa-instagram" style="font-size: 30px;color: #9c8350;"></i></a>
@@ -48,8 +62,8 @@
                         </div>
                         <span class="title">PHƯƠNG THỨC THANH TOÁN</span>
                         <div style="background-color: #fff;display: flex;justify-content: space-around;border-radius: 100px;padding: 0 10px;">
-                            <img src="./assets/img/logo_acb.svg" alt="">
-                            <img src="./assets/img/logo_msb.svg" alt="">
+                            <img alt="" class="bank_1">
+                            <img alt="" class="bank_2">
                         </div>
                         </div>
                     </div>

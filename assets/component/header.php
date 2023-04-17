@@ -61,18 +61,19 @@
       
     </script>
     <?php 
-    $path="";
-    for ($i=0;$i<$parent;$i++)
-    $path.='../';
+    
     echo '<script type="text/javascript">addLink("'.$path.'");</script>';
     
     $links=array(
-      'home'=>$path.'./index.html',
+      'home'=>$path.'./index.php',
       'saleoff'=>$path.'./contact.html',
       'service'=>$path.'./contact.html',
       'news'=>$path.'./news.html',
       'contact'=>$path.'./contact.html',
-      'favorites'=>$path.'./children/header/favorites.html');
+      'favorites'=>$path.'./children/header/favorites.php',
+      'aboutUs'=>$path.'./aboutUs.html',
+      'allProducts'=>$path.'./allProducts.html');
+              
       
     class items{
       public $category='';
@@ -130,7 +131,7 @@
 
       <div class="header_container" style="display: flex;align-items: center;">
         <div class="header_container_left" style="padding: 20px 0;">
-          <a :href="links.home"><img src="../../assets/img/logo.webp" alt="Logo"></a>
+          <a href="<?php echo $links['home']?>"><img alt="Logo"></a>
         </div>
         <div class="header_container_middle">
             <div class="searchInput">
@@ -208,7 +209,7 @@
           </div>
         </div>
       </div>
-      <div class="offcanvas offcanvas-end show" data-bs-scroll="true" tabindex="-1" id="drawerCart" aria-labelledby="drawerCart">
+      <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="drawerCart" aria-labelledby="drawerCart">
       
         <div class="offcanvas-header">
           <h4 class="offcanvas-title" id="drawerCartLabel" style="color: #222222;font-size: 16px;font-weight: 600;">GIỎ HÀNG</h4>
@@ -219,7 +220,7 @@
             <?php
             foreach ($products as $product)
             echo '<div class="product-item" id="'.$product->id.'">
-            <img src="'.$product->img.'" alt="">
+            <img src="'.$path.$product->img.'" alt="">
             <div class="product-item-content">
               <a href="" class="name">'.$product->name.'</a>
               <div style="display: flex;justify-content: space-between;">

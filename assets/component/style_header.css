@@ -46,9 +46,10 @@
 
 
 #header .header_container_left img{
-    height: 100%;
+    height: 95%;
     width: 200px;
     object-fit: fill;
+    content: url(../img/logo.webp);
 }
 
 .searchInput{
@@ -340,3 +341,5 @@ li{
     width: 100%;
     height: 25%;
 }
+
+

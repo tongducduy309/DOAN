@@ -14,8 +14,11 @@
 <body>
   <div class="component" >
     <?php 
-    $parent=1;
-    include('./assets/component/header.php')
+    $parent=0;
+    $path="";
+    for ($i=0;$i<$parent;$i++)
+    $path.='../';
+    include($path.'./assets/component/header.php')
     ?>
     
 
@@ -109,7 +112,53 @@
         </div>
       </div>
     </section>
-    
-    
+
+    <section class="productHighlight" style="position: relative;margin: 70px 0;padding:100px 0;background:url(./assets/img/backgroundProductHighlight.webp) no-repeat">
+      <div class="title" style="width: 100%;text-align: center;margin-bottom:50px;">
+        <h1 style="color:#494949">SẢN PHẨM NỔI BẬT</h1>
+      </div>
+      <div style="display: flex;justify-content: center;background-color:transparent">
+        
+        <div class="highlight-container" style="background-color:transparent" id="highlightProducts">
+          <div class="highlight-products">
+            <?php
+            foreach ($products as $product)
+              echo '
+              <div class="highlight-item_products">
+                <div class="img" style="position: relative;">
+                  <div class="tick_favorite">
+                    <i class="fa-light fa-heart"></i>
+                  </div>
+                  <img src="'.$product->img.'" alt="">
+                </div>
+                <a class="highlight-name_product">
+                  Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
+                </a>
+                <div class="highlight-price">
+                  <span class="highlight-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
+                  <span class="highlight-price_product">'.$product->price.'</span>
+                </div>
+                <div class="button_click-product">
+                  <i class="fa-regular fa-basket-shopping"></i>
+                  <span>Thêm vào giỏ</span>
+                </div>
+            </div>'
+            ?>
+          </div>
+          <div class="group_button">
+            <div class="pagination">
+              <div class="dot active"></div>
+              <div class="dot"></div>
+              <div class="dot" onclick="next()"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <?php 
+    include($path.'./assets/component/footer.php');
+    ?>
+    <script src="./assets/vendor/jquery/jquery.js"></script>
+    <script src="./assets/js/js_index.js"></script>
 </body>
 </html>
