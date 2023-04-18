@@ -69,7 +69,7 @@
       'saleoff'=>$path.'./contact.html',
       'service'=>$path.'./contact.html',
       'news'=>$path.'./news.html',
-      'contact'=>$path.'./contact.html',
+      'contact'=>$path.'./contact.php',
       'favorites'=>$path.'./children/header/favorites.php',
       'aboutUs'=>$path.'./aboutUs.html',
       'allProducts'=>$path.'./allProducts.html');
@@ -152,7 +152,7 @@
           </div>
           <div class="groupIcon" style="color:#fff;font-size: 28px;display: flex;justify-content: space-around;padding: 0 30px;">
             <a href="<?php echo $links['favorites']?>"><i class="bi bi-suit-heart"></i></a>
-            <i class="bi bi-basket2" type="button" data-bs-toggle="offcanvas" data-bs-target="#drawerCart" aria-controls="drawerCart"></i>
+            <i class="bi bi-basket2" type="button" data-bs-toggle="offcanvas" data-bs-target="#drawerCart"></i>
             <a href="links.favorites"><i class="bi bi-person"></i></a>
           </div>
         </div>
