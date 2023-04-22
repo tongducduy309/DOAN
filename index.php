@@ -119,8 +119,8 @@
       </div>
       <div style="display: flex;justify-content: center;background-color:transparent">
         
-        <div class="highlight-container" style="background-color:transparent" id="highlightProducts">
-          <div class="highlight-products">
+        <div class="highlight-container" style="background-color:transparent">
+          <div class="highlight-products" id="highlightProducts">
             <?php
             foreach ($products as $product)
               echo '
@@ -145,58 +145,144 @@
             </div>'
             ?>
           </div>
-          <!-- <div class="group_button">
-            <div class="pagination">
-              <div class="dot active"></div>
-              <div class="dot"></div>
-              <div class="dot" onclick="next()"></div>
-            </div>
-          </div> -->
         </div>
       </div>
     </section>
 
-    <section class="productHighlight" style="position: relative;">
+    <section class="productforYou" style="position: relative;padding-top: 100px;">
       <div class="title" style="width: 100%;text-align: center;margin-bottom:50px;">
         <h1 style="color:#494949">VĂN PHÒNG PHẨM CHO BẠN</h1>
+        <div class="tabs">
+          <div class="container_tabs">
+            <div class="tab active">
+              <span>Sách</span>
+            </div>
+            <div class="tab">
+              <span>Vở</span>
+            </div>
+          </div>
+        </div>
       </div>
       <div style="display: flex;justify-content: center;background-color:transparent">
         
-        <div class="highlight-container" style="background-color:transparent" id="highlightProducts">
-          <div class="highlight-products">
+        <div class="forYou-container" style="background-color:transparent" id="forYouProducts">
+          <div class="forYou-products show">
             <?php
             foreach ($products as $product)
               echo '
-              <div class="highlight-item_products">
+              <div class="forYou-item_products">
                 <div class="img" style="position: relative;">
                   <div class="tick_favorite">
                     <i class="fa-light fa-heart"></i>
                   </div>
                   <img src="'.$product->img.'" alt="">
                 </div>
-                <a class="highlight-name_product">
+                <a class="forYou-name_product">
                   Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
                 </a>
-                <div class="highlight-price">
-                  <span class="highlight-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
-                  <span class="highlight-price_product">'.$product->price.'</span>
+                <div class="forYou-price">
+                  <span class="forYou-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
+                  <span class="forYou-price_product">'.$product->price.'</span>
                 </div>
                 <div class="button_click-product">
-                  <i class="fa-regular fa-basket-shopping"></i>
-                  <span>Thêm vào giỏ</span>
+                  <i class="fa-regular fa-gear"></i>
+                  <span>Tùy chọn</span>
                 </div>
             </div>'
             ?>
           </div>
-          <!-- <div class="group_button">
-            <div class="pagination">
-              <div class="dot active"></div>
-              <div class="dot"></div>
-              <div class="dot" onclick="next()"></div>
-            </div>
-          </div> -->
+          <div class="forYou-products" >
+            <?php
+            foreach ($products as $product)
+              echo '
+              <div class="forYou-item_products">
+                <div class="img" style="position: relative;">
+                  <div class="tick_favorite">
+                    <i class="fa-light fa-heart"></i>
+                  </div>
+                  <img src="'.$product->img.'" alt="">
+                </div>
+                <a class="forYou-name_product">
+                  Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
+                </a>
+                <div class="forYou-price">
+                  <span class="forYou-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
+                  <span class="forYou-price_product">'.$product->price.'</span>
+                </div>
+                <div class="button_click-product">
+                  <i class="fa-regular fa-gear"></i>
+                  <span>Tùy chọn</span>
+                </div>
+            </div>'
+            ?>
+          </div>
         </div>
       </div>
+    </section>
+    <section class="service" style="position: relative;background:url(./assets/img/bg_service.webp) no-repeat;height: 75vh;">
+      <div style="width:100%;height:80%;position: relative;">
+        <div class="contanier" style="width: 80%;position:absolute;left:50%;transform:translateX(-50%)">
+          <div class="row justify-content-center" style="height:100%;">
+            <div class="col-4" style="text-align: center;color: #494949;">
+              <h1 style="font-size:1.9rem;text-align: left;">DỊCH VỤ CỦA CHÚNG TÔI</h1>
+              <div class="block">
+                <div class="block_1">
+                  <img src="./assets/img/icon_service_1.svg" alt="">
+                </div>
+                <div class="block_2">
+                  <h6 style="text-align: left;">GIAO HÀNG FREE NỘI THÀNH</h6>
+                  <h6 style="font-style: italic;font-size: 0.8rem;color: #8e8c8c;text-align: left;">GIAO HÀNG FREE NỘI THÀNH</h6>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block_1">
+                  <img src="./assets/img/icon_service_2.svg" alt="">
+                </div>
+                <div class="block_2">
+                  <h6 style="text-align: left;">TRẢ HÀNG TRONG VÒNG 24H</h6>
+                  <h6 style="font-style: italic;font-size: 0.8rem;color: #8e8c8c;text-align: left;">Hỗ trợ trả hàng cho khách khi sản phẩm có lỗi</h6>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block_1">
+                  <img src="./assets/img/icon_service_3.svg" alt="">
+                </div>
+                <div class="block_2">
+                  <h6 style="text-align: left;">KIỂM TRA HÀNG KHI NHẬN HÀNG</h6>
+                  <h6 style="font-style: italic;font-size: 0.8rem;color: #8e8c8c;text-align: left;">Khách hàng kiểm tra hàng trước khi nhận</h6>
+                </div>
+              </div>
+              <div class="block">
+                <div class="block_1">
+                  <img src="./assets/img/icon_service_4.svg" alt="">
+                </div>
+                <div class="block_2">
+                  <h6 style="text-align: left;">THANH TOÁN COD</h6>
+                  <h6 style="font-style: italic;font-size: 0.8rem;color: #8e8c8c;text-align: left;">Hỗ trợ khách hàng thanh toán cod</h6>
+                </div>
+              </div>
+            </div>
+            <div class="col-4" style="height:100%">
+              <img src="./assets/img/img_people.webp" alt="" style="height:100%;object-fit: fill;">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="width:100%;height:20%;position: relative;">
+        <form class="formSubmitEmail">
+          <h1 style="text-align: center;color:#fff">Đăng ký email để nhận được ưu đãi mới nhất của chúng tôi</h1>
+          <h6 style="text-align: center;color:#fff;font-style: italic;font-weight: 400;">Rất hân hạnh được phục vụ bạn. Chúc bạn có trải nghiệm tuyệt vời về dịch vụ của Stationery</h6>
+          <div style="position: relative;width: 100%;">
+            <div class="submitEmail">
+              <div class="input">
+                <input type="text" placeholder="Nhập email của bạn tại đây...">
+              </div>
+              <button>ĐĂNG KÝ NGAY</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      
     </section>
     <?php 
     include($path.'./assets/component/footer.php');

@@ -18,6 +18,27 @@ $(".highlight-item_products").hover(function(){
     this.children[2].style.opacity=1;
 })
 
+
+//Sự kiện hover product
+$(".forYou-item_products").hover(function(){
+  this.children[0].children[0].style.width=30+'px';
+  this.children[0].children[0].children[0].style.fontSize=1.3+'rem';
+  this.children[3].style.bottom=0+'%';
+  this.children[3].style.transition=0.5+'s';
+  this.children[1].style.transition=0.5+'s';
+  this.children[1].style.opacity=0;
+  this.children[2].style.transition=0.5+'s';
+  this.children[2].style.opacity=0;
+  
+},function(){
+  this.children[0].children[0].style.width=0+'px';
+  this.children[0].children[0].children[0].style.fontSize=0+'rem';
+  this.children[3].style.transition=1.2+'s';
+  this.children[3].style.bottom=-100+'%';
+  this.children[1].style.opacity=1;
+  this.children[2].style.opacity=1;
+})
+
 // var start_x=0,start_y,mouseActive=false;
 // var carouselState= {
 //     pressed: false,
@@ -106,12 +127,14 @@ $(".highlight-item_products").hover(function(){
 //   }
 
   var widthItem,heightItem,marginVer=20;
-  setupSize();
-  function setupSize(){
-    let hlp=document.getElementById("highlightProducts");
+  setupSize("highlightProducts",3);
+  setupSize("forYouProducts",4);
+  function setupSize(name,limit){
+    let hlp=document.getElementById(name);
+    console.log(hlp.getBoundingClientRect().width);
     widthItem=hlp.getBoundingClientRect().width/limit;
     
-    hlp.style.setProperty("--widthItem",widthItem);
+    hlp.style.setProperty("--widthItem",widthItem+'px');
     hlp.style.setProperty("--marginVer",marginVer+'px');
 
   }
