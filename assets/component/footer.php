@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    
-</head>
-<body>
+
     <script>
         function addLink(path){
         if(!path) path="";
@@ -78,6 +73,3 @@
         
         </div>
     </div>
-        
-</body>
-</html>

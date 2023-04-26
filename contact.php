@@ -8,7 +8,6 @@
     <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
     <link href="./assets/vendor/bootstrap/style_bs.css" rel="stylesheet">
     <link href="./assets/css/style_contact.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/vendor/fontawesome/all.min.css">
    
 </head>
 
@@ -31,7 +30,7 @@
 
   </div>
 
-  <section style="position:relative">
+  <section style="position:relative;height: 110vh;">
   <div class="contact-container">
     <div class="map-col">
       <p> <i class="fa-solid fa-location-dot"></i>273 Đường An Dương Vương, Phường 3, Quận 5, Thành phố Hồ Chí Minh</p>
@@ -69,16 +68,7 @@
     include($path.'./assets/component/footer.php');
     ?>
   
-  
     
-    
-    <script src="./assets/vendor/bootstrap/js_bs.js"></script>
-    <script src="./assets/vendor/vueJS/vue.js"></script>
-    
-    <script src="./assets/component/component.js"></script>
-    
-
-    <script></script>
     
 
 

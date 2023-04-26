@@ -1,0 +1,15 @@
+.collapseItem .title{
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+.collapseItem .title i{
+    color: #9c8350;
+    margin-right: 20px;
+} 
+
+.groupCollapse .active .title i{
+    transform: rotate(90deg);
+}
+
+
+

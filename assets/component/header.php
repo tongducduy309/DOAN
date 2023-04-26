@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    
-</head>
-<body>
+
     <script>
       function addLink(path){
         if(!path) path="";
@@ -72,7 +67,10 @@
       'contact'=>$path.'./contact.php',
       'favorites'=>$path.'./children/header/favorites.php',
       'aboutUs'=>$path.'./aboutUs.html',
-      'allProducts'=>$path.'./allProducts.html');
+      'allProducts'=>$path.'./allProducts.php',
+      'verify'=> $path.'./login&logup.php'
+    );
+      
               
       
     class items{
@@ -126,6 +124,10 @@
       // new items('VPP Học sinh','#',array(new products(name:'Vở',
       // href:'#')))
     );
+    
+      
+      if(isset($_COOKIE["kdkuid"])) $linksVerify='';
+      else $linksVerify= $links['verify'];
               ?>
     <div id="header" >
 
@@ -153,7 +155,7 @@
           <div class="groupIcon" style="color:#fff;font-size: 28px;display: flex;justify-content: space-around;padding: 0 30px;">
             <a href="<?php echo $links['favorites']?>"><i class="bi bi-suit-heart"></i></a>
             <i class="bi bi-basket2" type="button" data-bs-toggle="offcanvas" data-bs-target="#drawerCart"></i>
-            <a href="links.favorites"><i class="bi bi-person"></i></a>
+            <a href="<?php echo $linksVerify?>"><i class="bi bi-person"></i></a>
           </div>
         </div>
         
@@ -192,7 +194,7 @@
           <div class="groupMenu">
             <div class="menu-item" >
               <i class="bi bi-fire"></i>
-              <a href="<?php echo $links['saleoff']?>">Khuyến mãi</a>
+              <a href="<?php echo $links['allProducts']?>">Tất cả sản phẩm</a>
             </div>
             <div class="menu-item" >
               <i class="bi bi-shield-fill-check"></i>
@@ -268,6 +270,3 @@
      
     },5000);
   </script>
-    
-</body>
-</html>

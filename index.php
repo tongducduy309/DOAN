@@ -14,11 +14,14 @@
 <body>
   <div class="component" >
     <?php 
+    session_start();
+      
+    
     $parent=0;
     $path="";
     for ($i=0;$i<$parent;$i++)
     $path.='../';
-    include($path.'./assets/component/header.php')
+    include($path.'./assets/component/header.php');
     ?>
     
 
@@ -219,11 +222,11 @@
         </div>
       </div>
     </section>
-    <section class="service" style="position: relative;background:url(./assets/img/bg_service.webp) no-repeat;height: 75vh;">
+    <section class="service" style="position: relative;background:url(./assets/img/bg_service.webp) no-repeat;">
       <div style="width:100%;height:80%;position: relative;">
         <div class="contanier" style="width: 80%;position:absolute;left:50%;transform:translateX(-50%)">
           <div class="row justify-content-center" style="height:100%;">
-            <div class="col-4" style="text-align: center;color: #494949;">
+            <div class="col-5" style="text-align: center;color: #494949;">
               <h1 style="font-size:1.9rem;text-align: left;">DỊCH VỤ CỦA CHÚNG TÔI</h1>
               <div class="block">
                 <div class="block_1">
@@ -270,7 +273,7 @@
       </div>
       <div style="width:100%;height:20%;position: relative;">
         <form class="formSubmitEmail">
-          <h1 style="text-align: center;color:#fff">Đăng ký email để nhận được ưu đãi mới nhất của chúng tôi</h1>
+          <h1 style="text-align: center;color:#fff;font-size: 2rem;">Đăng ký email để nhận được ưu đãi mới nhất của chúng tôi</h1>
           <h6 style="text-align: center;color:#fff;font-style: italic;font-weight: 400;">Rất hân hạnh được phục vụ bạn. Chúc bạn có trải nghiệm tuyệt vời về dịch vụ của Stationery</h6>
           <div style="position: relative;width: 100%;">
             <div class="submitEmail">

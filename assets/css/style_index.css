@@ -406,6 +406,19 @@
     color: white;
 }
 
+
+@media only screen and (min-width: 1281px) {
+    .service{
+        height: 75vh;
+    }
+  }
+
+@media only screen and (max-width: 1280px) {
+.service{
+    height: 120vh;
+}
+}
+
 .formSubmitEmail{
     position: absolute;
     bottom: -40%;
@@ -444,7 +457,7 @@
     background-color: transparent;
     outline: 0;
     border: none;
-    font-size: 14px;
+    font-size: 1rem;
     
 }
 .submitEmail .input input::placeholder{
