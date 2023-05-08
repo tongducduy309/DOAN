@@ -13,6 +13,17 @@ li{
     
 }
 
+::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    height: 8px;
+    background-color: #e5e5e5;
+}
+
+::-webkit-scrollbar-thumb {
+background-color: #242424;
+}
+
 
 
 
@@ -105,7 +116,7 @@ select[class="box"]{
 
 
 .buttonGroup .show{
-    border-right: 4px solid rgba(54, 162, 235);;
+    border-right: 4px solid rgba(54, 162, 235);
 }
 
 .titleHead{
@@ -261,4 +272,286 @@ select[class="box"]{
 .infoBill .block>strong,.infoBill .block>span,.infoCostBill .block>strong,.infoCostBill .block>span{
     margin-right: 30px;
 }
+.footerForm{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.footerForm select{
+    background-color: #fff;
+    border: 1px solid rgba(54, 162, 235);
+    border-radius: 10px;
+    box-shadow: 0px 3px 25px 0px rgba(31,38,67,0.1);
+    padding: 10px 20px;
+    width: 50%;
+}
+
+select{
+    outline: 0;
+}
+
+.itemProduct{
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    box-shadow: 0px 3px 25px 0px rgba(31,38,67,0.1);
+    border-radius: 10px;
+    
+}
+
+.itemProduct img{
+    border-radius: 10px;
+}
+
+.itemProduct .nameProduct{
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-right: 20px;
+}
+
+.itemProduct .priceProduct{
+    margin-right: 20px;
+}
+
+.itemProduct .idProduct{
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.addProduct .contentTab,
+.modifyProduct .contentTab{
+    display: flex;
+    margin-bottom: 7px;
+    
+}
+.addProduct .contentTab span,
+.modifyProduct .contentTab span{
+    flex: 2;
+}
+
+.addProduct .contentTab input,
+.addProduct .contentTab textarea,
+.modifyProduct .contentTab input,
+.modifyProduct .contentTab textarea{
+    padding: 10px;
+    border-radius: 5px ;
+    border: 1px solid #ccc;
+    outline: 0;
+    flex: 7;
+    
+}
+
+.addProduct .contentTab textarea,
+.modifyProduct .contentTab textarea{
+    height: 150px;
+    border-radius: 5px 0 0 5px;
+    resize: none;
+}
+
+.addProduct .contentTab textarea::-webkit-scrollbar,
+.modifyProduct .contentTab textarea::-webkit-scrollbar{
+    display: block;
+    width: 8px;
+    height: 8px;
+    background-color: rgba(31,38,67,0.1);
+}
+
+.addProduct .contentTab textarea::-webkit-scrollbar-thumb ,
+.modifyProduct .contentTab textarea::-webkit-scrollbar-thumb{
+background-color: #242424;
+}
+
+.imgInfoProduct{
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.imgInfoProduct img{
+    border: 1px solid rgba(31,38,67,0.1);
+    padding: 10px;
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+}
+
+.btnChooseImg{
+    background-color: rgba(54, 162, 235);
+    color: #fff;
+    text-align: center;
+    width: 300px;
+    padding: 10px 0px;
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+    margin-top: 10px;
+}
+
+.submitForm{
+    background-color: rgba(54, 162, 235);
+    color: #fff;
+    text-align: center;
+    width: 300px;
+    padding: 10px 0px;
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+    margin-top: 10px;
+}
+
+.selectCategory{
+    background-color: #fff;
+    border: 1px solid rgba(54, 162, 235);
+    border-radius: 10px;
+    box-shadow: 0px 3px 25px 0px rgba(31,38,67,0.1);
+    padding: 10px 20px;
+    flex: 4;
+}
+
+.btnAddProduct{
+    padding: 10px;
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+    background-color: #000;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-self: center;
+    cursor: pointer;
+}
+
+.titleCol{
+    cursor: default;
+    margin-bottom: 20px;
+}
+
+
+.account{
+    display: block;
+    align-items: center;
+    border-bottom: 1px solid rgba(112, 112, 112, 0.3);
+    padding: 10px 0;
+    cursor: pointer;
+    
+}
+
+.manageCustomer span{
+    text-align: center;
+}
+
+.areaNumberAboutAccounts{
+    display: flex;
+    margin-bottom: 40px;
+}
+
+.areaNumberAboutAccounts>.box{
+    flex: 1;
+    margin: 0 5px;
+}
+.areaNumberAboutAccounts>.box .leftBox>span{
+    text-align: left;
+}
+
+
+.manageCustomer .idAccount{
+    width: 5%;
+    display: inline-block;
+}
+.manageCustomer .nameAccount{
+    width: 26%;
+    display: inline-block;
+}
+.manageCustomer .phoneAccount{
+    width: 10%;
+    display: inline-block;
+}
+.manageCustomer .emailAccount{
+    width: 10%;
+    display: inline-block;
+}
+
+.manageCustomer .usernameAccount{
+    width: 17%;
+    display: inline-block;
+}
+.manageCustomer .passwordAccount{
+    width: 17%;
+    display: inline-block;
+}
+.manageCustomer .statusAccount{
+    width: 13%;
+    display: inline-block;
+    text-align: center;
+}
+
+.box{
+    position: relative;
+    display: block;
+    width: 100%;
+    box-shadow: 0 7px 25px rgba(0, 0, 0,0.08);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+select[class="box"]{
+    background-color: #fff;
+    border: none;
+    box-shadow: 0 7px 25px rgba(0, 0, 0,0.2);
+    
+}
+
+.contentBox{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.contentBox h2{
+    margin: 0;
+    color: rgb(54, 162, 235);
+}
+.rightBox{
+    flex: 4;
+    text-align: center;
+}
+.leftBox{
+    flex: 6;
+    display: flex;
+    align-items: left;
+    flex-flow: column;
+}
+.contentBox i{
+    font-size: 50px;
+    
+}
+
+.groupOption{
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+.groupOption>select{
+    margin: 0 5px;
+    flex: 3;
+    user-select: none;
+}
+.groupOption .contentBox .leftBox span{
+    text-align: left;
+}
+
+
+#optionDate{
+    outline: 0;
+    margin-right: 20px;
+    height: 50px;
+    padding: 20px 10px;
+    border-radius: 10px;
+    flex: 3;
+    border: 1px solid rgba(112, 112, 112, 0.3);
+    user-select: none;
+}
+
+
 

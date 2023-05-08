@@ -85,7 +85,7 @@
             }
             //$sql=$_GET['sql'];
             else{
-                $sql = "SELECT * FROM products";
+                $sql = "SELECT * FROM products WHERE status>0";
                 $result = $GLOBALS['conn']->query($sql);
                 
                 if ($result->num_rows > 0) {

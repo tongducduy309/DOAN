@@ -1,38 +1,80 @@
 var bills=[];
 var btnStatus= document.querySelectorAll('.groupBtnStatus .btnStatus');
 var currentStatus=0;
+var categories=[];
+var modifiedProduct=null;
+var optionDate=document.getElementById('optionDate');
+var optionLocation=document.getElementById('optionLocation');
+var locations=[];
+getLocation();
+
+optionDate.addEventListener("change",()=>{
+    changeStatus(currentStatus);
+})
+
+optionLocation.addEventListener("change",()=>{
+    changeStatus(currentStatus);
+})
+
+function equalDate(date_1,date_2){
+    let s=date_1.split("-");
+    let x=date_2.split(" ")[0].split("/");
+    s=s.reverse();
+    for (let i=0;i<3;i++){
+        if (parseInt(s[i])!=parseInt(x[i])) return false;
+    }
+    return true;
+}
 
 function changeStatus(status){
     btnStatus[currentStatus].classList.remove("active");
     btnStatus[status].classList.add("active");
+    //console.log(status);
     currentStatus=status;
     if (bills.length>0){
         viewBill = bills.filter((b={status:any})=>b.status==status);
+        let date=optionDate.value;
+        if (date) viewBill = viewBill.filter((b={date:any})=>equalDate(date,b.date));
+        let loca=optionLocation.value;
+        if (loca!=-1) viewBill = viewBill.filter((b={lid:any})=>b.lid==loca);
         let i=1;
         if (viewBill.length>0){
             document.querySelector("#tableProduct .contentTable").innerHTML='';
             for (let v of viewBill){
+                console.log(v.lid);
                 addRowTable('tableProduct',{id:v.id,date:v.date,value:v.value,status:v.status},i++);
             }
+            
         }
         else{
             document.querySelector("#tableProduct .contentTable").innerHTML='<h5 style="text-align:center">Chưa có đơn hàng</h5>';
         }
+        document.getElementById('amountOfProduct').innerHTML=viewBill.length;
+        document.querySelectorAll("#tableProduct .contentTable select").forEach(el=>{
+            el.addEventListener("change",()=>{
+                updateStatusBill(el.id.replace('select',''),el.value);
+            })
+        }) 
     }
     else document.querySelector("#tableProduct .contentTable").innerHTML='<h5 style="text-align:center;padding:10px 0;">Chưa có đơn hàng</h5>';
     
 }
+
+
 
 function addRowTable(idTable,data,index){
     let table = document.querySelector("#"+idTable+" .contentTable");
     let div= document.createElement('div');
     let div_1= document.createElement('div');
     let select = document.createElement('select');
+    select.id='select'+data.id;
     let status=['Chờ xác nhận','Đang đóng gói','Đang giao' ,'Đã giao' ,'Đã hủy','Trả hàng / Hoàn tiền' ]
     for (let i=0;i<status.length;i++)
     if (i==data.status) select.innerHTML+= '<option value="'+i+'" selected>'+status[i]+'</option>';
     else select.innerHTML+= '<option value="'+i+'">'+status[i]+'</option>';
+    
     div_1.appendChild(select);
+
     div.className='row rowTable';
     div.innerHTML=`
         <div class="col-md-2">
@@ -59,6 +101,7 @@ function addRowTable(idTable,data,index){
             <span>Xem chi tiết</span>
         </div>
     `
+    
     table.appendChild(div);
 
 }
@@ -92,15 +135,34 @@ function loadDataByForm(s){
             return 'QUẢN LÝ ĐƠN HÀNG';
             
         case 1:
+            loadManageWarehouse();
             return 'QUẢN LÝ SẢN PHẨM'
         case 2:
+            getUsers();
             return 'QUẢN LÝ NGƯỜI DÙNG'
         case 3:
             return 'QUẢN LÝ NHÂN VIÊN'
         case 4:
-            return 'CHI TIẾT ĐƠN HÀNG'
-        case 5:
             return 'SỐ LIỆU THỐNG KÊ'
+        case 5:
+            return 'CHI TIẾT ĐƠN HÀNG'    
+        case 6:
+            getCategoriesForForm('.view .addProduct',{
+                img:'./assets/img/sp10-1.webp',
+                name:'',
+                price:'',
+                percentSale:'',
+                qty:'',
+                description:'',
+                descriptionShort:'',
+                functionSubmit:'addProduct()',
+                cid:''
+            });
+            return 'THÊM SẢN PHẨM'   
+        case 7:
+            modifiedProduct['functionSubmit']='saveProduct()'
+            getCategoriesForForm('.view .modifyProduct',modifiedProduct);
+            return 'CHỈNH SỬA SẢN PHẨM' 
         default:
             return 'Đang cập nhật'
     }
@@ -158,6 +220,20 @@ function loadManageBills(){
     xmlhttp.send("getBill=1");
 }
 
+function loadManageWarehouse(){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            products=JSON.parse(this.responseText);
+            renderFormWarehouse(products);
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getProduct=1");
+}
+
 
 var viewBill=[];
 
@@ -196,6 +272,10 @@ function chooseBill(bid,index){
         console.log(products);
         renderDetailBill(index,products);
         changeForm(5);
+        let select=document.querySelector(".detailBill select");
+        select.addEventListener("change",()=>{
+            updateStatusBill(select.id.replace('selectDetail',''),select.value);
+        })
       }
     xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
@@ -205,10 +285,18 @@ function chooseBill(bid,index){
 
 function renderDetailBill(index,products){
     let bill=viewBill[index];
-    console.log(bill);
     selectedBill=bill.id;
     let form = document.querySelector('.detailBill');
     div='';
+    let div_1= document.createElement('div');
+    let select = document.createElement('select');
+    select.id='selectDetail'+bill.id;
+    let status=['Chờ xác nhận','Đang đóng gói','Đang giao' ,'Đã giao' ,'Đã hủy','Trả hàng / Hoàn tiền' ]
+    for (let i=0;i<status.length;i++)
+    if (i==bill.status) select.innerHTML+= '<option value="'+i+'" selected>'+status[i]+'</option>';
+    else select.innerHTML+= '<option value="'+i+'">'+status[i]+'</option>';
+    
+    div_1.appendChild(select);
     for (let product of products){
         div+=`
         <div class="itemProduct">
@@ -285,20 +373,175 @@ function renderDetailBill(index,products){
                 <span>Tổng tiền</span>
                 <span>`+formatNumber(bill.value)+`</span>
             </div>
-        </div>`;
-       
+        </div>
+        <div class="footerForm">
+            `+div_1.innerHTML+`
+        </div>
+        `;
+        
 }
 
-function cancelBill(){
-    const dbParam = JSON.stringify({bid:selectedBill,status:4});
+
+
+
+
+function renderFormInfoProduct(name,data){
+    let form = document.querySelector(name);
+    div='';
+    let div_1= document.createElement('div');
+    let select = document.createElement('select');
+    select.className='selectCategory';
+    for (let i=0;i<categories.length;i++)
+    if (data.cid==categories[i].cid) select.innerHTML+= '<option value="'+categories[i].cid+'" selected>'+categories[i].name+'</option>';
+    else select.innerHTML+= '<option value="'+categories[i].cid+'">'+categories[i].name+'</option>';
+    
+    div_1.appendChild(select);
+    
+    form.innerHTML=`
+        <div class="imgInfoProduct">
+            <img src="`+data.img+`" alt="Ảnh" class="imgProduct">
+            <input type="file" name="file" id="inputfile" style="display:none;"/>
+        <div class="btnChooseImg" onclick="openBrowser()">Tải ảnh lên</div>
+        </div>
+        <div class="row">
+            <div class="contentTab col-md-5">
+                <span>Tên sản phẩm</span>
+                <input type="text" value="`+data.name+`">
+            </div>
+            <div class="contentTab col-md-5">
+                <span>Danh mục</span>
+                `+div_1.innerHTML+`
+            </div>
+        </div>
+        <div class="contentTab">
+            <span>Đơn giá</span>
+            <input type="text" value="`+data.price+`">
+        </div>
+        <div class="contentTab">
+            <span>Giá giảm (%)</span>
+            <input type="text" value="`+data.percentSale+`">
+        </div>
+        <div class="contentTab">
+            <span>Số lượng</span>
+            <input type="text" value="`+data.qty+`">
+        </div>
+        <div class="contentTab">
+            <span>Mô tả</span>
+            <textarea type="text" value="`+data.description+`"></textarea>
+        </div>
+        <div class="contentTab">
+            <span>Mô tả ngắn</span>
+            <textarea type="text" value="`+data.descriptionShort+`"></textarea>
+        </div>
+        <div class="footerForm">
+            <div class="submitForm" onclick="`+data.functionSubmit+`">Hoàn tất</div>
+        </div>
+        `;
+        
+}
+
+function renderFormWarehouse(products){
+    
+    let list = document.querySelector('.view .wareHouse #contentListProduct');
+    list.innerHTML='';
+    for (let product of products){
+        let status='';
+        switch(product.status){
+            case '0':
+                status= 'Hết hàng';
+                break;
+            case '1':
+                status= 'Sắp hết hàng';
+                break;
+            case '2':
+                status= 'Còn hàng';
+                break;
+            default:
+                status= 'Đang cập nhật'
+        }
+        list.innerHTML+=`
+        <div class="itemProduct">
+            <div class="row">
+                <img src="./assets/img/sp6.webp" class="col-md-1" alt="">
+                <div class="infoProduct col-md-8">
+                    <div style="display:flex">
+                        <span class="nameProduct">`+product.name+`</span>
+                        <span class="idProduct">`+product.id+`</span>
+                    </div>
+                    <div style="display:flex">
+                        <span class="priceProduct" style="margin-right:20px;">Đơn giá:   `+product.price+`</span>
+                        <span class="costProduct" style="margin-right:20px;">Giảm giá:   `+product.percentSale+`</span>
+                    </div>
+                    <span class="qtyProduct">Số lượng:   `+product.qty+`</span>
+                </div>
+                <div class="option col-md-3">
+                    <div style="display: flex;flex-direction: column;align-items: flex-end;justify-content: space-between;">
+                        <div>
+                            <i class="fa-regular fa-pen" style="font-size:1.8rem;cursor: pointer;color:rgb(54, 162, 235);" onclick='modify(`+(JSON.stringify(product))+`)'></i>
+                            <i class="fa-light fa-trash-can" style="font-size:1.8rem;cursor: pointer;color:rgb(255, 99, 132);margin-left:10px;" onclick="deleteQues('`+product.id+`')"></i>
+                        </div>
+                        <div class="statusProduct">`+status+`</div>
+                        <div class="categoryProduct">CH</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        `
+    }
+    
+        
+}
+
+function newModal({time=8000,content='',ok=''}){
+    let modal =document.getElementById('modalGroup');
+    console.log(123);
+    modal.innerHTML=`
+    <div class="modal fade show" tabindex="-1" id="staticBackdrop" aria-modal="true" role="dialog" style="display: block;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="btn-close close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                <div class="modal-body">
+                    <p>`+content+`</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close" data-bs-dismiss="modal">Không</button>
+                    <button type="button" class="btn btn-primary close" onclick="`+ok+`">Chắc chắn</button>
+                </div>
+               
+            </div>
+        </div>
+    `
+    let close =modal.querySelectorAll('.close');
+    close.forEach(el=>{
+      el.addEventListener('click',()=>{
+        modal.innerHTML='';
+      })
+    })
+    setTimeout(()=>{
+      modal.innerHTML='';
+    },time);
+  }
+
+function deleteQues(id){
+    newModal({content:"Bạn có muốn xóa sản phẩm không?",ok:"removeProduct('"+id+"')"});
+}
+
+function removeProduct(id){
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
-        window.location.reload();
-        }
-    xmlhttp.open("POST", "./assets/php/connectDB.php");
+        console.log(this.responseText);
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-    xmlhttp.send("updateStatusBill=" + dbParam);
-    
+    xmlhttp.send("removeProduct=" + id);
+}
+
+function modify(product){
+    modifiedProduct=product;
+    changeForm(7);
 }
 
 function formatNumber(n){
@@ -309,3 +552,217 @@ function formatNumber(n){
     }
     return s+rs;
   }
+
+  function updateStatusBill(bid,status){
+    const dbParam = JSON.stringify({bid:bid,status:status});
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        window.location.reload();
+        }
+    xmlhttp.open("POST", "./assets/php/connectDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("updateStatusBill=" + dbParam);
+    
+}
+
+function logout(){
+    document.cookie =  'kdksid=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+    window.location="./loginAdmin.php";
+}
+
+function openBrowser(){
+    let inputFile=document.getElementById('inputfile');
+    inputFile.click();
+    inputFile.addEventListener('change', function() {
+        if (this.files && this.files[0]) {
+            var img = document.querySelector('.imgInfoProduct .imgProduct');
+            img.onload = () => {
+                URL.revokeObjectURL(img.src);  // no longer needed, free memory
+            }
+  
+            img.src = URL.createObjectURL(this.files[0]); // set src to blob url
+        }
+    });
+}
+
+function formatEncode(n,a){
+    let code=['A','B','C','D','E','F','G','H','I','J'];
+    s=n+"";
+    while (s.length<a) s='0'+s;
+    let x='';
+    for (let i=0;i<a;i++) x+=code[parseInt(s[i])];
+    
+    
+    return x;
+}
+function createID(){
+    let date = new Date();
+    let d=[date.getDate(),date.getMonth(),(date.getFullYear()+"").slice(2,4),date.getHours(),date.getMinutes(),date.getSeconds(),date.getMilliseconds()];
+    let n=[2,2,2,2,2,2,4];
+    let id='#';
+    for (let i=0;i<d.length;i++) id+=formatEncode(d[i],n[i]);
+    return id;
+}
+
+function getCategoriesForForm(name,data){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            categories= JSON.parse(this.responseText);
+            renderFormInfoProduct(name,data)
+
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getCategory=1");
+}
+
+function addProduct(){
+    let inputs=document.querySelectorAll('.addProduct .contentTab input');
+    let texts=document.querySelectorAll('.addProduct .contentTab textarea');
+    let select=document.querySelector('.addProduct .contentTab select');
+    let status=0;
+    if (inputs[3].value==0) status=0;
+    else
+    if (inputs[3].value<20) status=1;
+    if (inputs[3].value>=20) status=2;
+    const dbParam = JSON.stringify({
+        id:createID(),
+        name:inputs[0].value,
+        price:inputs[1].value,
+        percentSale:inputs[2].value,
+        qty:inputs[3].value,
+        description:texts[0].value,
+        descriptionShort:texts[1].value,
+        cid:select.value,
+        status:status,
+        img:'./assets/img/sp6.webp',
+        root:'Đang cập nhật'
+
+    });
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        console.log(this.responseText);
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("addProduct=" + dbParam);
+}
+
+function saveProduct(){
+    let inputs=document.querySelectorAll('.modifyProduct .contentTab input');
+    let texts=document.querySelectorAll('.modifyProduct .contentTab textarea');
+    let select=document.querySelector('.modifyProduct .contentTab select');
+    let status=0;
+    if (inputs[3].value==0) status=0;
+    else
+    if (inputs[3].value<20) status=1;
+    if (inputs[3].value>=20) status=2;
+    console.log(modifiedProduct.id);
+    const dbParam = JSON.stringify({
+        id:modifiedProduct.id,
+        name:inputs[0].value,
+        price:inputs[1].value,
+        percentSale:inputs[2].value,
+        qty:inputs[3].value,
+        description:texts[0].value,
+        descriptionShort:texts[1].value,
+        cid:select.value,
+        status:status,
+        img:'./assets/img/sp6.webp',
+        root:'Đang cập nhật'
+
+    });
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        console.log(this.responseText);
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("saveProduct=" + dbParam);
+}
+
+function getUsers(){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            let users= JSON.parse(this.responseText);
+            
+            renderUsers(users);
+
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getUser=1");
+}
+
+function renderUsers(users){
+    document.getElementById("manageCustomer-body").innerHTML="";
+    let lock=0;
+    for (let user of users) {
+        if (user.status==0) lock++;
+        account(user);
+    }
+    document.getElementById("amountOfAccount").innerHTML=users.length;
+    document.getElementById("amountunlockedAccount").innerHTML=users.length-lock;
+    document.getElementById("amountlockedAccount").innerHTML=lock;
+}
+
+function account(data)
+{
+
+    var account=document.createElement('div');
+    account.classList.add("account");
+    account.innerHTML=`
+    <span class="idAccount">`+data.uid+`</span>
+    <span class="nameAccount">`+data.name+`</span>
+    <span class="phoneAccount">`+data.phone+`</span>
+    <span class="emailAccount">`+data.email+`</span>
+    <span class="usernameAccount">`+data.username+`</span>
+    <span class="passwordAccount">`+data.password+`</span>
+    <div class="statusAccount">`+
+    ((data.status==0)?`<i class="fa-regular fa-lock" onclick="updateStatusUser(`+data.uid+`,1)"></i>`:`<i class="fa-regular fa-unlock" onclick="updateStatusUser(`+data.uid+`,0)"></i>`)+`
+    </div>`
+
+    document.getElementById("manageCustomer-body").appendChild(account);
+    return account;
+}
+
+function updateStatusUser(uid,status){
+    console.log(uid,status);
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            console.log(this.responseText);
+            getUsers();
+
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("updateStatusUser="+(JSON.stringify({uid:uid,status:status})));
+}
+
+function getLocation(){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            locations=JSON.parse(this.responseText);
+            optionLocation.innerHTML='<option value="-1">Tất cả</option>'
+            for (let l of locations)
+            optionLocation.innerHTML+='<option value="'+l.lid+'">'+l.name+'</option>'
+
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getLocation=1");
+}
+
+

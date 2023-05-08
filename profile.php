@@ -182,18 +182,7 @@
                         <div class="listProduct">
                             <h4 style="font-size: 1.3rem;border-bottom: 2px solid #fff;padding-bottom: 10px;">DANH SÁCH SẢN PHẨM</h4>
                             <div id="contentListProduct">
-                                <div class="itemProduct">
-                                    <div class="row">
-                                        <img src="./assets/img/sp10-1.webp" class="col-md-1" alt="">
-                                        <div class="infoProduct col-md-8">
-                                            <span class="nameProduct">jshakjdhaksjhjdkshjdk</span>
-                                            <div style="display: flex;">
-                                                <span class="priceProduct">123</span>
-                                                <span class="qtyProduct">2</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                
                             </div>
                         </div>
                         <div class="infoBill">

@@ -133,7 +133,7 @@ function formatEncode(n,a){
 }
 function createID(){
     let date = new Date();
-    let d=[date.getDate(),date.getMonth(),(date.getFullYear()+"").slice(2,4),date.getHours(),date.getMinutes(),date.getSeconds(),date.getMilliseconds()];
+    let d=[date.getDate(),date.getMonth()+1,(date.getFullYear()+"").slice(2,4),date.getHours(),date.getMinutes(),date.getSeconds(),date.getMilliseconds()];
     let n=[2,2,2,2,2,2,4];
     let id='#';
     for (let i=0;i<d.length;i++) id+=formatEncode(d[i],n[i]);
@@ -160,7 +160,7 @@ function submitPayment(){
             phone:inputs[1].value,
             address:inputs[2].value
         },
-        date:date.getDate()+'/'+date.getMonth()+'/'+date.getFullYear()+'  '+date.getHours()+':'+date.getMinutes()+':'+date.getSeconds(),
+        date:date.getDate()+'/'+date.getMonth()+1+'/'+date.getFullYear()+'  '+date.getHours()+':'+date.getMinutes()+':'+date.getSeconds(),
         products:carts,
         feeTransport:15000,
         method:method.value,
