@@ -31,7 +31,7 @@
   </symbol>
 </svg>
   <div class="banner_title" style="background:url(./assets/img/bg-breadcrumb.webp) no-repeat">
-    <div class="container" style="text-align: center;">
+    <div class="contain" style="text-align: center;">
       <div class="path">
         <a href="<?php echo $links['home']?>">Trang chủ</a>
         <a href="<?php echo $links['verify']?>">Tài khoản</a>
@@ -40,11 +40,8 @@
     </div>
 
   </div>
-  <div class="toastnew">
-  
-  </div>
 
-  <section style="position:relative;height: 80vh;">
+  <div style="position:relative;margin: 20px 0;display: flex;justify-content: center;">
     <div action="false" class="login show form" >
       <div class="head">
         <div class="loginLabel active" style="border-right: 1px solid rgba(173, 173, 173, 0.192);">
@@ -66,7 +63,7 @@
           <input type="password" placeholder="Nhập mật khẩu">
         </div>
         <span style="color:#9c8350;display: block;">Quên mật khẩu?</span>
-        <button onclick="login()">ĐĂNG NHẬP</button>
+        <div onclick="login()" class="button">ĐĂNG NHẬP</div>
         
       </div>
       <div class="methodOther">
@@ -90,22 +87,22 @@
       </div>
       <div class="content">
       <div class="group">
-          <span style="color:red"><strong style="color: #000;">HỌ</strong>*
+          <span style="color:red"><strong style="color: #000;">TÊN ĐĂNG NHẬP</strong>*
           </span>
-          <input type="password" placeholder="Nhập mật khẩu">
+          <input type="text" placeholder="Nhập tên đăng nhập">
         </div>
         <div class="group">
-          <span style="color:red"><strong style="color: #000;">TÊN</strong>*
+          <span style="color:red"><strong style="color: #000;">HỌ VÀ TÊN</strong>*
           </span>
-          <input type="password" placeholder="Nhập mật khẩu">
+          <input type="tẽt" placeholder="Nhập mật khẩu">
         </div>
         <div class="group">
           <span style="color:red"><strong style="color: #000;">SỐ ĐIỆN THOẠI</strong>*
           </span>
-          <input type="password" placeholder="Nhập mật khẩu">
+          <input type="text" placeholder="Nhập số điện thoại">
         </div>
         <div class="group">
-          <span style="color:red"><strong style="color: #000;">EMAIL</strong>*
+          <span style="color:red"><strong style="color: #000;">EMAIL</strong>
           </span>
           <input type="text" placeholder="Nhập địa chỉ email">
         </div>
@@ -114,7 +111,12 @@
           </span>
           <input type="password" placeholder="Nhập mật khẩu">
         </div>
-        <button>TẠO TÀI KHOẢN</button>
+        <div class="group">
+          <span style="color:red"><strong style="color: #000;">XÁC NHẬN LẠI MẬT KHẨU</strong>*
+          </span>
+          <input type="password" placeholder="Nhập lại mật khẩu">
+        </div>
+        <div onclick="register()" class="button">TẠO TÀI KHOẢN</div>
         
       </div>
       <div class="methodOther">
@@ -128,7 +130,7 @@
         </div>
     </form>
  
-  </section>
+  </div>
  <?php 
     include($path.'./assets/component/footer.php');
     ?>

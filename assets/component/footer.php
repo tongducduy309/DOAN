@@ -1,5 +1,6 @@
-
-    <script>
+<div>
+    
+<script>
         function addLink(path){
         if(!path) path="";
           var head = document.getElementsByTagName('head')[0];
@@ -73,3 +74,4 @@
         
         </div>
     </div>
+</div>

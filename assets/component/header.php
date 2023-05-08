@@ -1,4 +1,4 @@
-
+<link href="./assets/fonts/YanoneKaffeesatz.css" rel="stylesheet">
     <script>
       function addLink(path){
         if(!path) path="";
@@ -16,7 +16,40 @@
           script.src=path+'./assets/vendor/bootstrap/js_bs.js';
           body.appendChild(script);
       }
-
+      var carts=[];
+      function loadDataCart(cartTemporary){
+    carts=convertProducts(cartTemporary);
+    totalPriceCart();
+    }
+      function convertProducts(pdts){
+    let product=[];
+    let products=pdts.split("||");
+    for (let pdt of products){
+        let p=pdt.split("//");
+        // $row["id"],$row["name"],$row["price"],$row["percentSale"],$row["img"],$row["root"],$row["qty"],$row["status"],$row["description"],$row['descriptionShort'],$row["cid"],$row["type"],$row["imgOther"]
+        product.push({
+            id:p[0],
+            name:p[1],
+            price:p[2],
+            percentSale:p[3],
+            img:p[4],
+            qty:p[6]
+        })  
+    }
+    return product;
+    
+    
+    //console.log(product);
+    //
+    
+    
+  
+  }
+    function totalPriceCart(){
+      let total=0;
+      for (let c of carts) total+=(c.price-c.price*c.percentSale/100)*c.qty;
+      document.getElementById("valueTotalBill").innerHTML=formatNumber(total);
+    }
       function addListenerForBtnQtyItemProduct(pdts){
         products=pdts.split("||");
         
@@ -27,6 +60,8 @@
             let input=document.getElementById("input_"+id);
             let value=input.value;
             value++;
+            carts[index].qty=value;
+            totalPriceCart();
             input.setAttribute("value",value);
           })
         });
@@ -37,6 +72,8 @@
             let input=document.getElementById("input_"+id);
             let value=input.value;
             if(value>1)value--;
+            carts[index].qty=value;
+            totalPriceCart();
             input.setAttribute("value",value);
           })
         });
@@ -46,8 +83,11 @@
           element.addEventListener("click",function(){
             let id=products[index].split("//")[0];
             list_products.removeChild(document.getElementById(id));
-            
+            carts.splice(index, 1);
+            console.log(carts);
+            totalPriceCart();
           })
+          
         });
         
       
@@ -56,8 +96,8 @@
       
     </script>
     <?php 
-    
     echo '<script type="text/javascript">addLink("'.$path.'");</script>';
+    echo '<script type="text/javascript">var path="'.$path.'";</script>';
     
     $links=array(
       'home'=>$path.'./index.php',
@@ -68,67 +108,136 @@
       'favorites'=>$path.'./children/header/favorites.php',
       'aboutUs'=>$path.'./aboutUs.html',
       'allProducts'=>$path.'./allProducts.php',
-      'verify'=> $path.'./login&logup.php'
+      'verify'=> $path.'./login&logup.php',
+      'profile'=> $path.'./profile.php',
     );
-      
-              
-      
-    class items{
-      public $category='';
-      public $href;
-      public $products=[];
 
-      public function __construct($category, $href, $products)
+    include($path.'./assets/php/connectDB.php');
+    
+    class itemC{
+      public $name='',$cid='';
+  
+      public function __construct($cid,$name)
       {
-        $this->category = $category;
-        $this->href = $href;
-        $this->products = $products;
+        $this->name = $name;
+        $this->cid=$cid;
       }
     }
-    class products{
-      public $name='';
-      public $href;
-      public $id,$img,$price,$qty;
 
-      public function __construct($id ,$name, $img, $price, $qty)
+    class productC{
+      public $id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$descriptionShort,$cid,$type,$imgOther;
+  
+      public function __construct($id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$descriptionShort,$cid,$type,$imgOther)
       {
         $this->name = $name;
         $this->id = $id;
         $this->img = $img;
+        $this->imgOther = $imgOther;
         $this->price = $price;
         $this->qty = $qty;
+        $this->type = $type;
+        $this->percentSale = $percentSale;
+        $this->root = $root;
+        $this->status = $status;
+        $this->description = $description;
+        $this->descriptionShort = $descriptionShort;
+        $this->cid = $cid;
       }
-
+  
       public function __toString(){
-        return $this->id.'//'.$this->name.'//'.$this->img.'//'.$this->price.'//'.$this->qty.'||';
+        //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
+        return $this->id.'//'.$this->name.'//'.$this->price.'//'.$this->percentSale.'//'.$this->img.'//'.$this->root.'//'.$this->qty.'//'.$this->status.'//'.$this->description.'//'.$this->descriptionShort.'//'.$this->cid.'//'.$this->type.'//'.$this->imgOther;
       }
-
+  
       
     }
+
+    class billsC{
+      public $uid,$bid,$qty,$value,$status,$nameCustomer,$phoneCustomer,$addressCustomer,$email,$date,$datePaid,$method,$temp,$feeTransport;
+  
+      public function __construct($uid,$bid,$qty,$value,$status,$nameCustomer,$phoneCustomer,$addressCustomer,$email,$date,$datePaid,$method,$temp,$feeTransport)
+      {
+        $this->uid = $uid;
+        $this->bid = $bid;
+        $this->qty = $qty;
+        $this->value = $value;
+        $this->status = $status;
+        $this->nameCustomer = $nameCustomer;
+        $this->phoneCustomer = $phoneCustomer;
+        $this->addressCustomer = $addressCustomer;
+        $this->email = $email;
+        $this->date = $date;
+        $this->datePaid = $datePaid;
+        $this->method = $method;
+        $this->temp = $temp;
+        $this->feeTransport = $feeTransport;
+      }
+  
+      public function __toString(){
+        return $this->uid.'//'.$this->bid.'//'.$this->qty.'//'.$this->value.'//'.$this->status.'//'.$this->nameCustomer.'//'.$this->phoneCustomer.'//'.$this->addressCustomer.'//'.$this->email.'//'.$this->date.'//'.$this->datePaid.'//'.$this->method.'//'.$this->temp.'//'.$this->feeTransport;
+      }
+  
+      
+    }
+
+    function formatNumber($n){
+      $s=$n."";
+      $rs="";
+      while (strlen($s)>3){
+        $rs=".".(substr($s,strlen($s)-3,3)).$rs;
+        $s=substr($s,0,strlen($s)-3);
+      }
+      return $s.$rs;
+    }
+    // function formatNumber(n){
+    //   var s=n+"",rs="";
+    //   while (s.length>3){
+    //       rs="."+s.substr(s.length-3,3)+rs;
+    //       s=s.substring(0,s.length-3);
+    //   }
+    //   return s+rs;
+    // }
+              
+      
+    
 
     function implodeArray($array){
       $s="";
-      foreach ($array as $arr){
-        $s.=$arr;
+      if ($array!=null)
+      for ($i=0;$i<count($array);$i++){
+        $s.=$array[$i];
+        if ($i!=count($array)-1)$s.='||';
       }
+      // if (count($array)>1)
+      // $s=substr($s,0,strlen($s)-2);
       return $s;
     }
-    $products=array(
-      new products("1","Màu Sắc Bút Đánh Dấu Hai Đầu Màu Graffiti Dành Cho Học Sinh","./assets/img/sp6.webp",100000,2),
-      new products("2","Màu Sắc Bút Đánh Dấu Hai Đầu Màu Graffiti Dành Cho Học Sinh","./assets/img/sp6.webp",100000,2),
-      new products("3","Màu Sắc Bút Đánh Dấu Hai Đầu Màu Graffiti Dành Cho Học Sinh","./assets/img/sp6.webp",100000,2),
-      new products("4","Màu Sắc Bút Đánh Dấu Hai Đầu Màu Graffiti Dành Cho Học Sinh","./assets/img/sp6.webp",100000,2)
-    );
     
-    $items = array(
-      // new items('VPP Học sinh','#',array(new products(name:'Vở',
-      // href:'#')))
-    );
+    
+        $categories = getCategories();
     
       
-      if(isset($_COOKIE["kdkuid"])) $linksVerify='';
+      if(isset($_COOKIE["kdkuid"])) {
+        $user= json_decode($_COOKIE['kdkuid'],false) ;
+        include($path.'./assets/php/loadDB.php');
+        $cart=getCart($user->uid);
+      
+        $linksVerify=$links['profile'];
+      }
       else $linksVerify= $links['verify'];
+        $products=getProducts();
+        $key='';
+        if (isset($_GET['key']))
+        {
+          $key=$_GET['key'];
+        }
               ?>
+    <div class="toastnew">
+        
+    </div>
+    <div id="modalGroup">
+        
+    </div>
     <div id="header" >
 
       <div class="header_container" style="display: flex;align-items: center;">
@@ -137,11 +246,11 @@
         </div>
         <div class="header_container_middle">
             <div class="searchInput">
-              <input type="text" placeholder="Tìm kiếm...">
+              <input type="text" placeholder="Tìm kiếm..." id="keySearch" value="<?php echo $key?>">
               <div class="searchInput_icon" >
               
               
-              <i class="fa-solid fa-magnifying-glass" @click="searchKey(keySearch)"></i>
+              <i class="fa-solid fa-magnifying-glass" onclick="searchKey()"></i>
               </div>
             </div>
           
@@ -152,10 +261,15 @@
             <strong style="margin: 0 5px;">HOTLINE:</strong>
             <span class="numberPhone">19006750</span>
           </div>
-          <div class="groupIcon" style="color:#fff;font-size: 28px;display: flex;justify-content: space-around;padding: 0 30px;">
-            <a href="<?php echo $links['favorites']?>"><i class="bi bi-suit-heart"></i></a>
-            <i class="bi bi-basket2" type="button" data-bs-toggle="offcanvas" data-bs-target="#drawerCart"></i>
-            <a href="<?php echo $linksVerify?>"><i class="bi bi-person"></i></a>
+          <div class="groupBlock">
+            <div class="groupIcon" style="color:#fff;font-size: 1.6rem;display: flex;justify-content: space-around;padding: 0 30px;">
+              <a href="<?php echo $links['favorites']?>"><i class="bi bi-suit-heart"></i></a>
+              <i class="bi bi-basket2" type="button" data-bs-toggle="offcanvas" data-bs-target="#drawerCart"></i>
+              <a href="<?php echo $linksVerify?>"><i class="bi bi-person"></i></a>
+            </div>
+            <?php
+            if(isset($_COOKIE["kdkuid"])) echo '<span style="color:#efefef;text-align: center;font-family:'.'Yanone Kaffeesatz'.', sans-serif !important;">Chào, '.$user->name.'</span>';
+            ?>
           </div>
         </div>
         
@@ -170,13 +284,10 @@
             <div class="list_menu dropdown-menu">
               <div class="row">
                 <?php
-                   foreach ($items as $item)
+                   foreach ($categories as $cate)
                    echo '
                    <div class="list_menu-column">
-                   <a>'.$item->category.'</a>
-                   <ul>
-                     <li><a href="'.$item->products[0]->href.'">'.$item->products[0]->name.'</a></li>
-                   </ul>
+                   <a href="'.$path.'./allProducts.php?cid='.$cate->cid.'">'.$cate->name.'</a>
                  </div>'
                 ?>
               </div>
@@ -218,49 +329,61 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" ></button>
         </div>
         <div class="offcanvas-body">
-          <div class="list_products">
+          <div class="list_products" id="list_products">
             <?php
-            foreach ($products as $product)
+            function totalBill($cart){
+              $totalBill=0;
+              if (!empty($cart)) foreach ($cart as $product) $totalBill=$totalBill+($product->price-$product->price*$product->percentSale/100)*$product->qty;
+              return $totalBill;
+            }
+            if (!empty($cart)){
+            foreach ($cart as $product)
             echo '<div class="product-item" id="'.$product->id.'">
             <img src="'.$path.$product->img.'" alt="">
             <div class="product-item-content">
               <a href="" class="name">'.$product->name.'</a>
               <div style="display: flex;justify-content: space-between;">
                 <span>Số lượng:</span>
-                <span class="price">'.$product->price.'</span>
+                <span class="price">'.formatNumber($product->price-$product->price*$product->percentSale/100).'</span>
               </div>
               <div style="display: flex;justify-content: space-between;">
                 <div class="counting-number" style="display: flex;justify-content: space-between;width: 40%;">
-                  <div class="buttonAdd">
-                    <span>+</span>
-                  </div>
-                  <input type="text" id="input_'.$product->id.'" value="1">
+                  
                   <div class="buttonSub">
                     <span>-</span>
+                  </div>
+                  <input type="text" id="input_'.$product->id.'" value="'.$product->qty.'">
+                  <div class="buttonAdd">
+                    <span>+</span>
                   </div>
                 </div>
                 <span class="buttonDelete">XÓA</span>
               </div>
             </div>
-          </div>'
+          </div>';
+          $totalBill=totalBill($cart);
+        }else{
+          $totalBill=0;
+          echo '<span style="text-align:center">Chọn sản phẩm để bỏ thêm vào giỏ</span>';
+        }
             ?>
           </div>
           <div class="buttonNvalue">
             <div class="value" style="display: flex;justify-content: space-between;height: 20%;">
               <span>Tổng:</span>
-              <span class="valueBill" style="color: #dc2028;">20000</span>
+              <span class="valueBill" id="valueTotalBill" style="color: #dc2028;"><?php echo formatNumber($totalBill);?></span>
             </div>
-            <button type="button" class="btn" style="width: 100%;margin-top: 10%;padding: 3% 0;background-color: #9c8350;color: #fff;"><span>Thanh toán</span></button>
+            <?php
+            echo '<button type="button" class="btn" style="width: 100%;margin-top: 10%;padding: 3% 0;background-color: #9c8350;color: #fff;" data-bs-dismiss="offcanvas" onclick=submitCart("'.isset($_COOKIE["kdkuid"]).'")><span>Thanh toán</span></button>';
+            ?>
           </div>
         </div>
 
       </div>
     </div>
-    <?php
-    echo '<script type="text/javascript">addListenerForBtnQtyItemProduct("'.implodeArray($products).'");</script>';
-    ?>
     <script>
     var index=0;
+  
     var content=["Stationery lựa chọn số 1 cho bạn - Hãy đến với chúng tôi","Stationery lựa chọn số 1 cho bạn"];
     document.getElementById('sloganHeader').innerHTML=content[index];
     setInterval(function(){
@@ -269,4 +392,63 @@
       document.getElementById('sloganHeader').innerHTML=content[index];
      
     },5000);
+    var keyInput = document.getElementById("keySearch");
+    function searchKey(){
+      
+      window.location.href=path+'./allProducts.php?key='+keyInput.value;
+    }
+    keyInput.addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    searchKey();
+  }
+});
+  function submitCart(fl){
+    if (fl) window.location="payment.php"
+  }
+
+  function newModal({time=8000,content='',ok=''}){
+    let modal =document.getElementById('modalGroup');
+    console.log(123);
+    modal.innerHTML=`
+    <div class="modal fade show" tabindex="-1" id="staticBackdrop" aria-modal="true" role="dialog" style="display: block;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="btn-close close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                <div class="modal-body">
+                    <p>`+content+`</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close" data-bs-dismiss="modal">Không</button>
+                    <button type="button" class="btn btn-primary close" onclick="`+ok+`">Chắc chắn</button>
+                </div>
+               
+            </div>
+        </div>
+    `
+    let close =modal.querySelectorAll('.close');
+    close.forEach(el=>{
+      el.addEventListener('click',()=>{
+        modal.innerHTML='';
+      })
+    })
+    setTimeout(()=>{
+      modal.innerHTML='';
+    },time);
+  }
+  function formatNumber(n){
+    var s=n+"",rs="";
+    while (s.length>3){
+        rs="."+s.substr(s.length-3,3)+rs;
+        s=s.substring(0,s.length-3);
+    }
+    return s+rs;
+  }
   </script>
+    <?php
+    echo '<script type="text/javascript">addListenerForBtnQtyItemProduct("'.implodeArray($products).'");</script>';
+    echo '<script type="text/javascript">loadDataCart("'.implodeArray($cart).'");</script>'; 
+    ?>
+    

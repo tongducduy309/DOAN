@@ -12,28 +12,18 @@
 
 </head>
 <body>
-  <div class="component" >
-    <?php 
-    session_start();
-      
+  <?php 
     
-    $parent=0;
-    $path="";
-    for ($i=0;$i<$parent;$i++)
-    $path.='../';
-    include($path.'./assets/component/header.php');
-    ?>
-    
-
-    
-
-    
-      
-
-
-
   
-  </div>
+  $parent=0;
+  $path="";
+  for ($i=0;$i<$parent;$i++)
+  $path.='../';
+  include($path.'./assets/component/header.php');
+
+    $products=getProducts();
+  ?>
+    
   <section>
       <div id="carouselExampleIndicators" class="carousel slide" style="height: max-content;">
         <div class="carousel-indicators">
@@ -55,26 +45,22 @@
         </button>
       </div>
       <div class="category_slide">
-        <div>
+        <a href="./allProducts.php?cid=001">
           <img src="./assets/img/cate_1.webp" alt="">
-          <a>Vpp học sinh</a>
-        </div>
-        <div>
-          <img src="./assets/img/cate_2.webp" alt="">
-          <a>Vpp văn phòng</a>
-        </div>
-        <div>
+          <p>Vpp học sinh</p>
+        </a>
+        <a href="./allProducts.php?cid=002">
           <img src="./assets/img/cate_3.webp" alt="">
-          <a>Phụ kiện</a>
-        </div>
-        <div>
-          <img src="./assets/img/cate_4.webp" alt="">
-          <a>Cặp - Túi xách</a>
-        </div>
-        <div>
+          <p>Vpp văn phòng</p>
+        </a>
+        <a href="./allProducts.php?cid=003">
           <img src="./assets/img/cate_5.webp" alt="">
-          <a>Dụng cụ văn phòng</a>
-        </div>
+          <p>Dụng cụ vẽ</p>
+        </a>
+        <a href="./allProducts.php?cid=004">
+          <img src="./assets/img/cate_2.webp" alt="">
+          <p>Dụng cụ văn phòng</p>
+        </a>
       </div>
     </section>
 
@@ -91,6 +77,7 @@
           <div class="flashSale-products">
             <?php
             foreach ($products as $product)
+            if ($product->type==1)
               echo '<div class="flashSale-item_products">
               <div class="img" style="position: relative;">
                 <div class="tick_favorite">
@@ -102,7 +89,7 @@
                 Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
               </a>
               <div class="flashSale-price">
-                <span class="flashSale-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
+                <span class="flashSale-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
                 <span class="flashSale-price_product">'.$product->price.'</span>
               </div>
               <div class="flashSale-button_click-product">
@@ -126,6 +113,7 @@
           <div class="highlight-products" id="highlightProducts">
             <?php
             foreach ($products as $product)
+            if ($product->type==2)
               echo '
               <div class="highlight-item_products">
                 <div class="img" style="position: relative;">
@@ -138,7 +126,7 @@
                   Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
                 </a>
                 <div class="highlight-price">
-                  <span class="highlight-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
+                  <span class="highlight-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
                   <span class="highlight-price_product">'.$product->price.'</span>
                 </div>
                 <div class="button_click-product">
@@ -172,6 +160,7 @@
           <div class="forYou-products show">
             <?php
             foreach ($products as $product)
+            if ($product->type==2)
               echo '
               <div class="forYou-item_products">
                 <div class="img" style="position: relative;">
@@ -184,7 +173,7 @@
                   Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
                 </a>
                 <div class="forYou-price">
-                  <span class="forYou-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
+                  <span class="forYou-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
                   <span class="forYou-price_product">'.$product->price.'</span>
                 </div>
                 <div class="button_click-product">
@@ -194,31 +183,32 @@
             </div>'
             ?>
           </div>
-          <div class="forYou-products" >
+          <!-- <div class="forYou-products" >
             <?php
-            foreach ($products as $product)
-              echo '
-              <div class="forYou-item_products">
-                <div class="img" style="position: relative;">
-                  <div class="tick_favorite">
-                    <i class="fa-light fa-heart"></i>
-                  </div>
-                  <img src="'.$product->img.'" alt="">
-                </div>
-                <a class="forYou-name_product">
-                  Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
-                </a>
-                <div class="forYou-price">
-                  <span class="forYou-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
-                  <span class="forYou-price_product">'.$product->price.'</span>
-                </div>
-                <div class="button_click-product">
-                  <i class="fa-regular fa-gear"></i>
-                  <span>Tùy chọn</span>
-                </div>
-            </div>'
+            // foreach ($products as $product)
+            // if ($product->type==3)
+            //   echo '
+            //   <div class="forYou-item_products">
+            //     <div class="img" style="position: relative;">
+            //       <div class="tick_favorite">
+            //         <i class="fa-light fa-heart"></i>
+            //       </div>
+            //       <img src="'.$product->img.'" alt="">
+            //     </div>
+            //     <a class="forYou-name_product">
+            //       Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
+            //     </a>
+            //     <div class="forYou-price">
+            //       <span class="forYou-price_discounted_product">'.$product->price-$product->price*0.4.'</span>
+            //       <span class="forYou-price_product">'.$product->price.'</span>
+            //     </div>
+            //     <div class="button_click-product">
+            //       <i class="fa-regular fa-gear"></i>
+            //       <span>Tùy chọn</span>
+            //     </div>
+            // </div>'
             ?>
-          </div>
+          </div> -->
         </div>
       </div>
     </section>
@@ -287,10 +277,12 @@
       </div>
       
     </section>
-    <?php 
-    include($path.'./assets/component/footer.php');
-    ?>
     <script src="./assets/vendor/jquery/jquery.js"></script>
     <script src="./assets/js/js_index.js"></script>
+    <?php 
+    include($path.'./assets/component/footer.php');
+
+    ?>
+    
 </body>
 </html>

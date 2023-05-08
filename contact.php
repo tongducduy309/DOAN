@@ -20,7 +20,7 @@
   include($path.'./assets/component/header.php')
   ?>
   <div class="banner_title" style="background:url(./assets/img/bg-breadcrumb.webp) no-repeat">
-    <div class="container" style="text-align: center;">
+    <div class="contain" style="text-align: center;">
       <div class="path">
         <a href="<?php echo $links['home']?>">Trang chủ</a>
         <a href="<?php echo $links['contact']?>">Liên hệ</a>

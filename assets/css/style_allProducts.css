@@ -1,15 +1,205 @@
+.contain{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    width: 90%;
+}
+.filter{
+    flex: 3;
+    margin-right: 30px;
+}
+.view{
+    flex: 7;
+}
+.collapseItem{
+    margin-top: 20px;
+}
 .collapseItem .title{
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     cursor: pointer;
+
 }
 .collapseItem .title i{
     color: #9c8350;
     margin-right: 20px;
+} 
+.collapseItem .title span{
+    font-weight: 600;
+    color: #5b5b5e;
 } 
 
 .groupCollapse .active .title i{
     transform: rotate(90deg);
 }
 
+.checkbox{
+    display: flex;
+    align-items: center;
+    margin: 3px 0;
+}
+.checkbox input{
+    margin-right: 10px;
+}
+.checkbox p{
+    margin: 0;
+}
+
+.checkbox input[type='checkbox'] {
+    accent-color: #9c8350;
+}
+
+.radio{
+    display: flex;
+    align-items: center;
+    margin: 3px 0;
+}
+.radio input{
+    margin-right: 10px;
+}
+.radio p{
+    margin: 0;
+}
+
+.radio input[type='radio'] {
+    accent-color: #9c8350;
+}
+
+.hr-line {
+    width: 100%;
+    height: 0.5px;
+    margin-top: 20px;
+    background-color: #ccc;
+  }
+
+#listProduct .row{
+    margin-bottom: 30px;
+}
+
+#listProduct .item{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+#listProduct .item img{
+    width: 100%;
+}
+
+#listProduct .item .name{
+    text-align: center;
+    cursor: pointer;
+}
+#listProduct .item .name:hover{
+    color: #9c8350;
+}
+#listProduct .item .btnAddToCart{
+    border-radius: 1000px;
+    font-weight: 600;
+    color: #fff;
+    padding: 7px 0;
+    width: 80%;
+    text-align: center;
+    cursor: pointer;
+    background-color: #9c8350;
+}
+
+#listProduct .item .btnAddToCart:hover{
+    background-color: #806b42;
+}
+
+#listProduct .item .btnAddToCart i{
+    margin-right: 10px;
+}
+
+.groupPrice{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+
+
+.groupPrice .price{
+    color: #9c8350;
+    margin-right: 20px;
+    font-size: 1.2rem;
+}
+
+.groupPrice .cost{
+    text-decoration: line-through;
+    color: #5b5b5e;
+    font-size: 1rem;
+
+}
+
+.groupInputPrice{
+    display: flex;
+    align-items: center;
+}
+
+.groupInputPrice input{
+    display: flex;
+    border: 1px solid #f4f4f4;
+    outline: 0;
+    height: 30px;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    border-radius: 3px;
+}
+
+.keywordBox{
+    width: 100%;
+    border: 1px solid #9c8350;
+    border-radius: 100px;
+    padding: 2px 20px;
+    display: none;
+    justify-content: space-between;
+}
+
+.keywordBox i{
+    cursor: pointer;
+}
+
+.keywordBox i:hover{
+    color: #494949 !important;
+}
+
+.filter .show{
+    display: flex;
+}
+
+.pagination{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.pagination .groupPage{
+    display: flex;
+}
+
+.pagination .btnP{
+    height: 40px;
+    text-align: center;
+    cursor: pointer;
+    background-color: #f3f5f7;
+    padding: 5px;
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    font-weight: 600;
+    margin: 0 2px;
+}
+
+.pagination .groupPage .active{
+    background-color: #9c8350;
+    color: #f4f4f4;
+}
 
 

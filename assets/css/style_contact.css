@@ -12,12 +12,7 @@ section{
   justify-content: space-around;
 }
 
-.hr-line {
-  width: 100%;
-  height: 1px;
-  margin-top: 20px;
-  background-color: #ccc;
-}
+
 
 .heading-form{
   margin-top: 20px;
