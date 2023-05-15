@@ -140,11 +140,11 @@
     $links=array(
       'home'=>$path.'./index.php',
       'saleoff'=>$path.'./contact.html',
-      'service'=>$path.'./contact.html',
-      'news'=>$path.'./news.html',
+      'service'=>$path.'./service.php',
+      'news'=>$path.'./news.php',
       'contact'=>$path.'./contact.php',
-      'favorites'=>$path.'./children/header/favorites.php',
-      'aboutUs'=>$path.'./aboutUs.html',
+      'favorites'=>$path.'./favorites.php',
+      'aboutUs'=>$path.'./aboutUs.php',
       'allProducts'=>$path.'./allProducts.php',
       'verify'=> $path.'./login&logup.php',
       'profile'=> $path.'./profile.php',
@@ -333,7 +333,11 @@
   }
 });
   function submitCart(fl){
-    if (fl) window.location="payment.php"
+    if (carts.length>0)
+    {
+      if (fl) window.location="payment.php";
+    }
+    else toastnew('Giỏ hàng đang rỗng không thể thanh toán','warning');
   }
 
   function newModal({time=8000,content='',ok=''}){

@@ -6,8 +6,9 @@ var modifiedProduct=null;
 var optionDate=document.getElementById('optionDate');
 var optionCategories=document.getElementById('optionCategoriesProduct');
 var optionLocation=document.getElementById('optionLocation');
-var locations=[];
+var locations=[],locationsAll=[];
 getLocation();
+getLocationAll();
 getCategories();
 
 optionDate.addEventListener("change",()=>{
@@ -36,12 +37,14 @@ function changeStatus(status){
     if (bills.length>0){
         if(status+1>0){
             viewBill = bills.filter((b={status:any})=>b.status==status);
+        } else viewBill=bills;
             let date=optionDate.value;
-            if (date) viewBill = viewBill.filter((b={date:any})=>equalDate(date,b.date));
+            if (date) viewBill = viewBill.filter((b={date:any})=>equalDate(date,b.dateShip));
             let loca=optionLocation.value;
             if (loca!=-1) viewBill = viewBill.filter((b={lid:any})=>b.lid==loca);
-        } 
-        else viewBill=bills;
+            console.log(loca,viewBill);
+        
+        
         let i=1;
         if (viewBill.length>0){
             document.querySelector("#tableProduct .contentTable").innerHTML='';
@@ -242,44 +245,19 @@ function loadManageWarehouse(){
 var viewBill=[];
 
 
-
-
-function convertProducts(pdts){
-    let product=[];
-    let products=pdts.split("||");
-    for (let pdt of products){
-        let p=pdt.split("//");
-        // $id,$name,$price,$img,$qty
-        product.push({
-            id:p[0],
-            name:p[1],
-            price:p[2],
-            img:p[3],
-            qty:p[4],
-        })  
-    }
-    return product;
-    
-    
-    //console.log(product);
-    //
-    
-    
-  
-  }
-
 function chooseBill(bid,index){
     
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
-        let products=convertProducts(this.responseText);
-        console.log(products);
-        renderDetailBill(index,products);
-        changeForm(5);
-        let select=document.querySelector(".detailBill select");
-        select.addEventListener("change",()=>{
-            updateStatusBill(select.id.replace('selectDetail',''),select.value);
-        })
+        if (this.responseText){
+            let products=JSON.parse(this.responseText);
+            renderDetailBill(index,products);
+            changeForm(5);
+            let select=document.querySelector(".detailBill select");
+            select.addEventListener("change",()=>{
+                updateStatusBill(select.id.replace('selectDetail',''),select.value);
+            })
+        }
       }
     xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
@@ -317,6 +295,10 @@ function renderDetailBill(index,products){
         </div>
         `
     }
+    console.log(locationsAll,bill.lid);
+    nameLocation=locationsAll.filter((l)=>l.lid==bill.lid);
+    if (nameLocation.length>0) nameLocation=nameLocation[0].name;
+    else nameLocation='';
     form.innerHTML=`
         <div class="hearderForm row" style="width:100%">
             <i class="fa-regular fa-left col-md-2" style="color: #9c8350;font-size: 1.3rem;cursor: pointer;" onclick="changeForm(0)"></i>
@@ -332,7 +314,7 @@ function renderDetailBill(index,products){
                     <span id="phoneCustomer">`+bill.phone+`</span>
                 </div>
                 <div style="display: flex;width:100%">
-                    <span id="addressCustomer">`+bill.address+`</span>
+                    <span id="addressCustomer">`+bill.address+`<br>`+nameLocation+`</span>
                 </div>
                 
             </div>
@@ -354,6 +336,10 @@ function renderDetailBill(index,products){
             <div class="block">
                 <span>Đặt ngày</span>
                 <span>`+bill.date+`</span>
+            </div>
+            <div class="block">
+                <span>Đặt ngày</span>
+                <span>`+bill.dateShip+`</span>
             </div>
             <div class="block">
                 <span>Đã thanh toán</span>
@@ -415,11 +401,13 @@ function renderFormInfoProduct(name,data){
         pathImg[i]=data.imgOther[i].img;
         names[i]='pic.png';
     }
-    for (let i=0;i<=3-data.imgOther.length;i++){
+    let er=data.imgOther.length;
+    if (er==0) er++;
+    for (let i=0;i<=3-er;i++){
         imgOther.innerHTML+=`
         <div class="imgOtherInfoProduct">
-                    <img src="./assets/img/productExamOther.png" alt="Ảnh" class="imgProduct" onclick="openBrowser(`+(i+data.imgOther.length)+`)">
-                    <input type="file" name="file" id="chooseImage_`+(i+data.imgOther.length)+`" style="display:none;"/>
+                    <img src="./assets/img/productExamOther.png" alt="Ảnh" class="imgProduct" onclick="openBrowser(`+(i+er)+`)">
+                    <input type="file" name="file" id="chooseImage_`+(i+er)+`" style="display:none;"/>
                     <span style="margin-top:10px;">Ảnh mô tả</span>
                 </div>
         `
@@ -467,11 +455,11 @@ function renderFormInfoProduct(name,data){
         </div>
         <div class="contentTab">
             <span>Mô tả</span>
-            <textarea type="text" value="`+data.description+`"></textarea>
+            <textarea type="text">`+data.description.replaceAll('<br>','\n')+`</textarea>
         </div>
         <div class="contentTab">
             <span>Mô tả ngắn</span>
-            <textarea type="text" value="`+data.descriptionShort+`"></textarea>
+            <textarea type="text">`+data.descriptionShort+`</textarea>
         </div>
         <div class="footerForm">
             <div class="submitForm" onclick="`+data.functionSubmit+`">Hoàn tất</div>
@@ -479,6 +467,21 @@ function renderFormInfoProduct(name,data){
         `;
         
 }
+
+function filter(){
+    let optionStatus=document.getElementById('optionStatusProducts');
+    let optionCategory=document.getElementById('optionCategoriesProduct');
+    let productView=products;
+    if (optionStatus.value>0)
+    productView=productView.filter((p)=>p.status==2-optionStatus.value+1);
+    if (optionCategory.value>0)
+    productView=productView.filter((p)=>p.cid==optionCategory.value);
+    
+    renderFormWarehouse(productView);
+    
+
+}
+
 
 function renderFormWarehouse(products){
     
@@ -518,7 +521,7 @@ function renderFormWarehouse(products){
                     </div>
                     <div style="display:flex">
                         <span class="priceProduct" style="margin-right:20px;">Đơn giá:   `+product.price+`</span>
-                        <span class="costProduct" style="margin-right:20px;">Giảm giá:   `+product.percentSale+`</span>
+                        <span class="costProduct" style="margin-right:20px;">Giảm giá:   `+product.percentSale+`%</span>
                     </div>
                     <div style="display:flex">
                         <span class="qtyProduct" style="margin-right:20px;">Số lượng:   `+product.qty+`</span>
@@ -632,6 +635,7 @@ function formatNumber(n){
   }
 
   function updateStatusBill(bid,status){
+    console.log(bid,status);
     const dbParam = JSON.stringify({bid:bid,status:status});
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
@@ -753,8 +757,8 @@ function addProduct(){
         price:inputs[1].value,
         percentSale:inputs[2].value,
         qty:inputs[3].value,
-        description:texts[0].value,
-        descriptionShort:texts[1].value,
+        description:texts[0].value.replace(/\n.*$/,"<br>"),
+        descriptionShort:texts[1].value.replace(/\n.*$/,"<br>"),
         cid:select.value,
         status:status,
         img:names,
@@ -796,8 +800,8 @@ function saveProduct(){
         price:inputs[1].value,
         percentSale:inputs[2].value,
         qty:inputs[3].value,
-        description:texts[0].value,
-        descriptionShort:texts[1].value,
+        description:texts[0].value.replace(/[\r\n]/gm, '<br>'),
+        descriptionShort:texts[1].value.replace(/[\r\n]/gm, '<br>'),
         cid:select.value,
         status:status,
         img:names,
@@ -868,7 +872,6 @@ function account(data)
 }
 
 function updateStatusUser(uid,status){
-    console.log(uid,status);
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
         if (this.responseText)
@@ -886,16 +889,32 @@ function updateStatusUser(uid,status){
 function getLocation(){
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
+        console.log(this.responseText);
         if (this.responseText)
         {
             locations=JSON.parse(this.responseText);
-            optionLocation.innerHTML='<option value="-1">Tất cả</option>'
+            optionLocation.innerHTML='<option value="-1">Tất cả khu vực</option>'
             for (let l of locations)
             optionLocation.innerHTML+='<option value="'+l.lid+'">'+l.name+'</option>'
 
         }
       }
     xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getLocation=1");
+}
+
+function getLocationAll(){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        console.log(this.responseText);
+        if (this.responseText)
+        {
+            locationsAll=JSON.parse(this.responseText);
+
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xmlhttp.send("getLocation=1");
 }

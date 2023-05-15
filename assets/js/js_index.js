@@ -54,3 +54,7 @@ function addToCart(uid,pid){
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xmlhttp.send("addToCart="+dbParam);
 }
+
+function goPage(s){
+  window.location=s;
+}

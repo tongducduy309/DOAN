@@ -3,44 +3,51 @@ var uid;
 function loadUser(user){
     uid=user;
 }
-function loadData(cartTemporary){
-    cartsPayment=convertProducts(cartTemporary);
-    if (cartTemporary){
-        let i=0;
-        for (let cart of cartsPayment){
-            i++;
-            product({id:cart.id,img:cart.img,name:cart.name,count:cart.qty,price:cart.price,percentSale:cart.percentSale,no:i});
-            
+function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for(let i = 0; i <ca.length; i++) {
+      let c = ca[i];
+      while (c.charAt(0) == ' ') {
+        c = c.substring(1);
+      }
+      if (c.indexOf(name) == 0) {
+        return c.substring(name.length, c.length);
+      }
+    }
+    return "";
+  }
+    
+getCart();
+function getCart(){
+    let cookie=JSON.parse(getCookie('kdkuid'));
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            let carts=JSON.parse(this.responseText);
+            loadData(carts);
         }
+        else window.location="index.php";
+    }
+    xmlhttp.open("POST", "./assets/php/loadDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getCart="+cookie.uid);
+}
+function loadData(carts){
+    cartsPayment=carts;
+    let i=0;
+    for (let cart of carts){
+        i++;
+        product({id:cart.id,img:cart.img,name:cart.name,count:cart.qty,price:cart.price,percentSale:cart.percentSale,no:i});
         
     }
+        
     totalPrice();
 }
 
-function convertProducts(pdts){
-    let product=[];
-    let products=pdts.split("||");
-    for (let pdt of products){
-        let p=pdt.split("//");
-        // $row["id"],$row["name"],$row["price"],$row["percentSale"],$row["img"],$row["root"],$row["qty"],$row["status"],$row["description"],$row['descriptionShort'],$row["cid"],$row["type"],$row["imgOther"]
-        product.push({
-            id:p[0],
-            name:p[1],
-            price:p[2],
-            percentSale:p[3],
-            img:p[4],
-            qty:p[6]
-        })  
-    }
-    return product;
-    
-    
-    //console.log(product);
-    //
-    
-    
-  
-  }
+
 
 
 function removeProduct(no){
@@ -142,6 +149,7 @@ function createID(){
 
 
 function submitPayment(){
+    let select = document.getElementById('selectLocation');
     let date = new Date();
     let inputs=document.querySelectorAll('#infoCustomer-body input');
     let carts=[];
@@ -152,6 +160,8 @@ function submitPayment(){
     }
     let method=document.querySelector('input[name=method]:checked');
     console.log(method.value,method);
+    let dateShip=new Date();
+    dateShip.setDate(date.getDate()+15);
     const dbParam = JSON.stringify({
         uid:uid,
         bid:createID(),
@@ -160,19 +170,50 @@ function submitPayment(){
             phone:inputs[1].value,
             address:inputs[2].value
         },
-        date:date.getDate()+'/'+date.getMonth()+1+'/'+date.getFullYear()+'  '+date.getHours()+':'+date.getMinutes()+':'+date.getSeconds(),
+        date:date.getDate()+'/'+(date.getMonth()+1)+'/'+date.getFullYear()+'  '+date.getHours()+':'+date.getMinutes()+':'+date.getSeconds(),
         products:carts,
         feeTransport:15000,
         method:method.value,
         datePaid:'-',
         temp:total,
-        qty:carts.length
+        qty:carts.length,
+        dateShip:dateShip.getDate()+'/'+(dateShip.getMonth()+1)+'/'+dateShip.getFullYear(),
+        lid:select.value
     });
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
         console.log(this.responseText);
+        window.location="index.php";
       }
     xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xmlhttp.send("billPayment=" + dbParam);
+}
+
+getLocation();
+
+function getLocation(){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText){
+            loadLoacation(JSON.parse(this.responseText));
+        } 
+       // console.log(JSON.parse(this.responseText));
+        }
+    xmlhttp.open("POST", "./assets/php/connectDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getLocation=1");
+    
+}
+
+function loadLoacation(locations){
+    let cookie=JSON.parse(getCookie('kdkuid'));
+    let select = document.getElementById('selectLocation');
+    select.innerHTML='';
+    for (let location of locations)
+    
+    select.innerHTML+='<option value="'+location.lid+'" '+((cookie.lid==location.lid)?'selected':'')+'>'+location.name+'</option>';
+    // select.addEventListener("change",()=>{
+    //     updateLocation(cookie,select.value);
+    // })
 }

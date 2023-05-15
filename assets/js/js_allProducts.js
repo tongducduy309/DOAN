@@ -9,17 +9,16 @@ var categories = [],prices=null,roots=[],sort=null,key='all',priceCustom=false;
 
 
   function getProduct(data){
-
+    //console.log(data);
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
         if (this.responseText)
         {
             product=JSON.parse(this.responseText);
-            if (data==1) setView(1);
-            else loadProductFromFilter(data)
+            loadProductFromFilter(data)
         }
       }
-    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xmlhttp.send("getProduct=1");
   }
@@ -53,11 +52,11 @@ function setView(product,index){
                     <img src="`+arr[j].img+`" alt="SP">
                     <div class="name"><span>`+arr[j].name+`</span></div>
                     <div class="groupPrice">
-                        <h4 class="price">`+(arr[j].price-arr[j].price*arr[j].percentSale/100)+`</h4>
-                        `+((arr[j].percentSale>0)?(`<h5 class="cost">`+arr[j].price+`</h5>`):``)+`
+                        <h4 class="price">`+formatNumber(arr[j].price-arr[j].price*arr[j].percentSale/100)+`</h4>
+                        `+((arr[j].percentSale>0)?(`<h5 class="cost">`+formatNumber(arr[j].price)+`</h5>`):``)+`
                     </div>
                     <div class="btnAddToCart">
-                    <i class="fa-solid fa-gear"></i> Thêm vào giỏ
+                    <i class="fa-solid fa-gear"></i> Xem thêm
                     </div>
                 </div>
                 `
@@ -156,7 +155,6 @@ function getFilter(){
 }
 
 function loadProductFromFilter(data){
-    
     if (data.cids!='none')
     {
         categories=data.cids.split(",");
@@ -169,6 +167,7 @@ function loadProductFromFilter(data){
     key=data.key;
     prices=data.prices;
     sort=data.sort;
+    
     let inputsPrices = document.querySelectorAll('input[name=price]');
     for (let input of inputsPrices){
         if (prices==input.value) input.checked=true;

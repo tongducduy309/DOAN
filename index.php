@@ -20,8 +20,8 @@
   for ($i=0;$i<$parent;$i++)
   $path.='../';
   include($path.'./assets/component/header.php');
-
-   // $products=json_decode(getProducts());
+  //include('./assets/connectDB.php');
+  $products=json_decode(getProduct());
   ?>
     
   <div>
@@ -76,6 +76,7 @@
           </div>
           <div class="flashSale-products">
             <?php
+            if ($products)
             foreach ($products as $product)
             if ($product->type==1)
               echo '<div class="flashSale-item_products">
@@ -92,9 +93,9 @@
                 <span class="flashSale-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
                 <span class="flashSale-price_product">'.$product->price.'</span>
               </div>
-              <div class="flashSale-button_click-product" onclick="'.(isset($_COOKIE["kdkuid"])?'addToCart(`'.$user->uid.'`,`'.$product->id.'`)':'toastnew(`Bạn chưa đăng nhập tài khoản`,`danger`)').'">
+              <div class="flashSale-button_click-product" onclick="goPage(`./detailProduct.php?pid='.str_replace('#','%23',$product->id).'`)">
                 <i class="fa-regular fa-basket-shopping"></i>
-                <span>Thêm vào giỏ</span>
+                <span>Xem chi tiết</span>
               </div>
             </div>'
             ?>
@@ -112,6 +113,7 @@
         <div class="highlight-container" style="background-color:transparent">
           <div class="highlight-products" id="highlightProducts">
             <?php
+            if ($products)
             foreach ($products as $product)
             if ($product->type==2)
               echo '
@@ -129,9 +131,9 @@
                   <span class="highlight-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
                   <span class="highlight-price_product">'.$product->price.'</span>
                 </div>
-                <div class="button_click-product">
+                <div class="button_click-product" onclick="goPage(`./detailProduct.php?pid='.str_replace('#','%23',$product->id).'`)">
                   <i class="fa-regular fa-basket-shopping"></i>
-                  <span>Thêm vào giỏ</span>
+                  <span>Xem chi tiết</span>
                 </div>
             </div>'
             ?>
@@ -159,6 +161,7 @@
         <div class="forYou-container" style="background-color:transparent" id="forYouProducts">
           <div class="forYou-products show">
             <?php
+            if ($products)
             foreach ($products as $product)
             if ($product->type==2)
               echo '
@@ -176,7 +179,7 @@
                   <span class="forYou-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
                   <span class="forYou-price_product">'.$product->price.'</span>
                 </div>
-                <div class="button_click-product">
+                <div class="button_click-product" onclick="goPage(`./detailProduct.php?pid='.str_replace('#','%23',$product->id).'`)">
                   <i class="fa-regular fa-gear"></i>
                   <span>Tùy chọn</span>
                 </div>

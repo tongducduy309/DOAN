@@ -39,11 +39,13 @@
                     'address'=>$row["address"],
                     'email'=>$row["email"],
                     'date'=>$row["date"],
+                    'dateShip'=>$row["dateShip"],
                     'datePaid'=>$row["datePaid"],
                     'method'=>$row["method"],
                     'temp'=>$row["temp"],
                     'lid'=>$row["lid"],
-                    'feeTransport'=>$row["feeTransport"]));
+                    'feeTransport'=>$row["feeTransport"]
+                ));
                 
                 
                 

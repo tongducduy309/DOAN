@@ -70,8 +70,8 @@ function loadProduct(pdt){
 <div class="contents">
     <h3 id="nameproduct">`+product.name+`</h3>
     <div class="groupPrice">
-        <h4 id="price">`+(product.price-product.price*product.percentSale/100)+`</h4>
-        `+((product.percentSale>0)?(`<h5 id="cost">`+product.price+`</h5>`):``)+`
+        <h4 id="price">`+formatNumber(product.price-product.price*product.percentSale/100)+`</h4>
+        `+((product.percentSale>0)?(`<h5 id="cost">`+formatNumber(product.price)+`</h5>`):``)+`
     </div>
     <div class="block">
         <p>Mã sản phẩm:</p>
@@ -168,6 +168,7 @@ function addToCart(pid){
           if (this.responseText)
           {
               console.log(this.responseText);
+              toastnew('Đã thêm vào giỏ hàng','success');
               getCart();
           }
         }

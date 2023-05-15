@@ -92,10 +92,14 @@
                     </div>
                     <div class="groupOption">
                     
-                    <input type="date" id="optionDate">
+                    <div>
+                        <span>Chọn ngày giao</span>
+                        <input type="date" id="optionDate">
+
+                    </div>
                     <select name="" class="box" id="optionLocation">
-                        
-                    <option value="0">Tất cả</option><option value="1">Áo thun</option><option value="2">Polo</option><option value="3">Sơ mi</option><option value="4">Hoodie</option><option value="5">Sweater</option><option value="6">Áo khoác</option></select>
+                    <option value="-1">Tất cả khu vực</option>
+                    </select>
                     <div class="box" style="flex:3">
                         <div class="contentBox">
                             <div class="leftBox">
@@ -139,14 +143,14 @@
                             <div class="btnAddProduct" onclick="changeForm(6)">
                                 <h3>+</h3>
                             </div>
-                            <select name="" class="box" id="optionStatusProducts" style="margin:0 10px">
+                            <select name="" class="box" id="optionStatusProducts" style="margin:0 10px" onchange="filter()">
                             
                                 <option value="0">Tất cả trạng thái</option>
                                 <option value="1">Còn hàng</option>
                                 <option value="2">Sắp hết hàng</option>
                                 <option value="3">Hết hàng</option>
                             </select>
-                            <select name="" class="box" id="optionCategoriesProduct"  style="margin:0 10px"></select>
+                            <select name="" class="box" id="optionCategoriesProduct"  style="margin:0 10px" onchange="filter()"></select>
                        </div>
                         
                         

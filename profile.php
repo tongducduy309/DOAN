@@ -276,6 +276,7 @@
                 select.disabled=true;
                 allowWriteInput();
                 saveInfo(data);
+                toastnew('Đã lưu thông tin','success');
             }
             else {
                 allow=!allow;

@@ -43,10 +43,9 @@ select{
 }
 
 .method{
-    font-size: 20px;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: left;
     margin: 10px 0;
 }
 .method>input{

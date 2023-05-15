@@ -5,6 +5,7 @@ function logout(){
     document.cookie =  'kdkuid=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
     window.location="./index.php";
 }
+var locations=[];
 
 function saveInfo(data){
     
@@ -145,7 +146,7 @@ function changeStatus(status){
 
 
 function setNumForBill(bills){
-    let counts=[0,0,0,0,0,0]
+    let counts=[0,0,0,0,0,0];
     for (let b of bills){  
         counts[b.status]++;
     }
@@ -153,6 +154,7 @@ function setNumForBill(bills){
     for (let btn of btnStatus){
         if (counts[i]>0)
         btn.querySelector('.count').innerHTML=counts[i];
+        else btn.querySelector('.count').innerHTML='';
         i++;
     }
     changeStatus(0);
@@ -220,13 +222,15 @@ function chooseBill(bid,index){
     
 }
 
-var selectedBill;
+var selectedBill,productsDetail;
 
 function renderDetailBill(index,products){
     let bill=viewBill[index];
-    selectedBill=bill.id;
+    selectedBill=bill;
+    productsDetail=products;
     let form = document.querySelector('.detailBill');
     div='';
+    
     for (let product of products){
         div+=`
         <div class="itemProduct">
@@ -243,10 +247,13 @@ function renderDetailBill(index,products){
         </div>
         `
     }
+    nameLocation=locations.filter((l)=>l.lid==bill.lid);
+    if (nameLocation.length>0) nameLocation=nameLocation[0].name;
+    else nameLocation='';
     form.innerHTML=`
         <div class="hearderForm row" style="width:100%">
             <i class="fa-regular fa-left col-md-2" style="color: #9c8350;font-size: 1.3rem;cursor: pointer;" onclick="changeForm(2)"></i>
-            <h4 class="col-md-10" id="titleDetailBill">MÃ HÓA ĐƠN `+selectedBill+`</h4>
+            <h4 class="col-md-10" id="titleDetailBill">MÃ HÓA ĐƠN `+selectedBill.id+`</h4>
         </div>
         <div class="infoCustomer">
             <div class="icon">
@@ -258,7 +265,7 @@ function renderDetailBill(index,products){
                     <span id="phoneCustomer">`+bill.phone+`</span>
                 </div>
                 <div style="display: flex;width:100%">
-                    <span id="addressCustomer">`+bill.address+`</span>
+                    <span id="addressCustomer">`+bill.address+`<br>`+nameLocation+`</span>
                 </div>
                 
             </div>
@@ -280,6 +287,10 @@ function renderDetailBill(index,products){
             <div class="block">
                 <span>Đặt ngày</span>
                 <span>`+bill.date+`</span>
+            </div>
+            <div class="block">
+                <span>Đặt giao</span>
+                <span>`+bill.dateShip+`</span>
             </div>
             <div class="block">
                 <span>Đã thanh toán</span>
@@ -315,14 +326,18 @@ function renderDetailBill(index,products){
 }
 
 function cancelBill(){
-    const dbParam = JSON.stringify({bid:selectedBill,status:4});
+    const dbParam = JSON.stringify({bid:selectedBill.id,status:4,products:productsDetail});
+    console.log(productsDetail);
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
+        console.log(this.responseText);
         changeForm(2);
+        toastnew('Đã hủy đơn hàng mã số '+selectedBill.id,'danger');
+        
         }
     xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-    xmlhttp.send("updateStatusBill=" + dbParam);
+    xmlhttp.send("cancelBill=" + dbParam);
     
 }
 getLocation();
@@ -330,10 +345,13 @@ getLocation();
 function getLocation(){
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
-        loadLoacation(JSON.parse(this.responseText));
+        if (this.responseText){
+            locations=JSON.parse(this.responseText);
+            loadLoacation(locations);
+        } 
        // console.log(JSON.parse(this.responseText));
         }
-    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xmlhttp.send("getLocation=1");
     

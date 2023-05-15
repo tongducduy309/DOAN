@@ -20,7 +20,7 @@
         $path.='../';
         include($path.'./assets/component/header.php');
         include($path.'./assets/php/connectUser.php');
-        $products=getProducts();
+        
         $user= json_decode($_COOKIE['kdkuid'],false) ;
         
         $user=json_decode(getUser($user->uid));
@@ -47,7 +47,12 @@
                     <span class="col-md-3">Địa chỉ: </span>
                     <input type="text" class="input col-md-6" id="address" value="<?php echo $user->address; ?>">
                 </div>
-                    
+                <div class="block row">
+                    <span class="col-md-3">Khu vực</span>
+                    <select class="col-md-7 form-select" aria-label="Default select example" style="width:auto;" id="selectLocation">
+                        
+                    </select>
+                </div>    
                 </div>
             </div>
             <div class="payment box">
@@ -76,7 +81,10 @@
                     <div class="method">
                         <input type="radio" value="Thẻ tín dụng / Thẻ ghi nợ" name="method">
                         <i class="fa-regular fa-credit-card"></i>
-                        <span>Thẻ tín dụng / Thẻ ghi nợ</span>
+                        <div style="flex:7">
+                            <span>Thẻ tín dụng / Thẻ ghi nợ</span>
+                            <input style="flex:0" type="text" class="input col-md-6" id="name" placeholder="XXXX-XXXX-XXXX-XXX">
+                        </div>
                     </div>
                     <div class="method">
                         <input type="radio" name="method" value="Thanh toán khi nhận hàng (COD)" checked>
@@ -99,8 +107,11 @@
     <?php 
     include($path.'./assets/component/footer.php');
   
-    echo '<script type="text/javascript">loadData("'.implodeArray($cart).'");</script>'; 
+    // echo '<script type="text/javascript">loadData("'.implodeArray($cart).'");</script>'; 
     echo '<script type="text/javascript">loadUser("'.$user->uid.'");</script>'; 
+    }
+    else{
+
     }
     ?>
     
