@@ -4,9 +4,11 @@ var currentStatus=0;
 var categories=[];
 var modifiedProduct=null;
 var optionDate=document.getElementById('optionDate');
+var optionCategories=document.getElementById('optionCategoriesProduct');
 var optionLocation=document.getElementById('optionLocation');
 var locations=[];
 getLocation();
+getCategories();
 
 optionDate.addEventListener("change",()=>{
     changeStatus(currentStatus);
@@ -27,21 +29,23 @@ function equalDate(date_1,date_2){
 }
 
 function changeStatus(status){
-    btnStatus[currentStatus].classList.remove("active");
-    btnStatus[status].classList.add("active");
+    btnStatus[currentStatus+1].classList.remove("active");
+    btnStatus[status+1].classList.add("active");
     //console.log(status);
     currentStatus=status;
     if (bills.length>0){
-        viewBill = bills.filter((b={status:any})=>b.status==status);
-        let date=optionDate.value;
-        if (date) viewBill = viewBill.filter((b={date:any})=>equalDate(date,b.date));
-        let loca=optionLocation.value;
-        if (loca!=-1) viewBill = viewBill.filter((b={lid:any})=>b.lid==loca);
+        if(status+1>0){
+            viewBill = bills.filter((b={status:any})=>b.status==status);
+            let date=optionDate.value;
+            if (date) viewBill = viewBill.filter((b={date:any})=>equalDate(date,b.date));
+            let loca=optionLocation.value;
+            if (loca!=-1) viewBill = viewBill.filter((b={lid:any})=>b.lid==loca);
+        } 
+        else viewBill=bills;
         let i=1;
         if (viewBill.length>0){
             document.querySelector("#tableProduct .contentTable").innerHTML='';
             for (let v of viewBill){
-                console.log(v.lid);
                 addRowTable('tableProduct',{id:v.id,date:v.date,value:v.value,status:v.status},i++);
             }
             
@@ -148,7 +152,7 @@ function loadDataByForm(s){
             return 'CHI TIẾT ĐƠN HÀNG'    
         case 6:
             getCategoriesForForm('.view .addProduct',{
-                img:'./assets/img/sp10-1.webp',
+                img:'./assets/img/productExam.png',
                 name:'',
                 price:'',
                 percentSale:'',
@@ -156,7 +160,8 @@ function loadDataByForm(s){
                 description:'',
                 descriptionShort:'',
                 functionSubmit:'addProduct()',
-                cid:''
+                cid:'',
+                imgOther:[]
             });
             return 'THÊM SẢN PHẨM'   
         case 7:
@@ -201,10 +206,9 @@ function loadManageBills(){
         if (this.responseText)
         {
             bills=JSON.parse(this.responseText);
-            let counts=[0,0,0,0,0,0];
+            let counts=[bills.length,0,0,0,0,0,0];
         
-            for (let b of bills) counts[b.status]++;
-                
+            for (let b of bills) counts[parseInt(b.status)+1]++;
             
             let i=0;
             for (let btn of btnStatus){
@@ -212,7 +216,7 @@ function loadManageBills(){
                 btn.querySelector('.count').innerHTML=counts[i];
                 i++;
             }
-            changeStatus(0);
+            changeStatus(-1);
         }
       }
     xmlhttp.open("POST", "./assets/php/adminDB.php");
@@ -386,6 +390,8 @@ function renderDetailBill(index,products){
 
 
 function renderFormInfoProduct(name,data){
+    pathImg=['','','',''];
+    names=['','','',''];
     let form = document.querySelector(name);
     div='';
     let div_1= document.createElement('div');
@@ -396,12 +402,46 @@ function renderFormInfoProduct(name,data){
     else select.innerHTML+= '<option value="'+categories[i].cid+'">'+categories[i].name+'</option>';
     
     div_1.appendChild(select);
+
+    let imgOther=document.createElement('div');
+    for (let i=1;i<data.imgOther.length;i++){
+        imgOther.innerHTML+=`
+        <div class="imgOtherInfoProduct">
+                    <img src="`+data.imgOther[i].img+`" alt="Ảnh" class="imgProduct" onclick="openBrowser(`+i+`)">
+                    <input type="file" name="file" id="chooseImage_`+i+`" style="display:none;"/>
+                    <span style="margin-top:10px;">Ảnh mô tả</span>
+                </div>
+        `
+        pathImg[i]=data.imgOther[i].img;
+        names[i]='pic.png';
+    }
+    for (let i=0;i<=3-data.imgOther.length;i++){
+        imgOther.innerHTML+=`
+        <div class="imgOtherInfoProduct">
+                    <img src="./assets/img/productExamOther.png" alt="Ảnh" class="imgProduct" onclick="openBrowser(`+(i+data.imgOther.length)+`)">
+                    <input type="file" name="file" id="chooseImage_`+(i+data.imgOther.length)+`" style="display:none;"/>
+                    <span style="margin-top:10px;">Ảnh mô tả</span>
+                </div>
+        `
+       // pathImg[i]=data.imgOther[i].img;
+    }
+    pathImg[0]=data.img;
+    names[0]='pic.png';
+    console.log(names);
+    console.log(pathImg);
     
     form.innerHTML=`
-        <div class="imgInfoProduct">
-            <img src="`+data.img+`" alt="Ảnh" class="imgProduct">
-            <input type="file" name="file" id="inputfile" style="display:none;"/>
-        <div class="btnChooseImg" onclick="openBrowser()">Tải ảnh lên</div>
+        <div class="groupImageInfoProduct">
+            <div class="imgInfoProduct">
+                <img src="`+data.img+`" alt="Ảnh" class="imgProduct">
+                <input type="file" name="file" id="chooseImage_0" style="display:none;"/>
+                <span style="margin-top:10px;">Ảnh chính</span>
+                <div class="btnChooseImg" onclick="openBrowser(0)">Tải ảnh lên</div>
+            </div>
+            <div style="display:flex;justify-content: center;" >
+                
+                `+imgOther.innerHTML+`
+            </div>
         </div>
         <div class="row">
             <div class="contentTab col-md-5">
@@ -459,10 +499,18 @@ function renderFormWarehouse(products){
             default:
                 status= 'Đang cập nhật'
         }
+        // var image = new Image();
+        // // 
+        // //var item_image = product.img.replace(/^data:image\/(png|jpg);base64,/, "") ; 
+        // image.src=product.img;
+        // let div = document.createElement('div');
+        // div.appendChild(image)
+        
+        
         list.innerHTML+=`
         <div class="itemProduct">
             <div class="row">
-                <img src="./assets/img/sp6.webp" class="col-md-1" alt="">
+            <img src="`+product.img+`" class="col-md-1" alt="">
                 <div class="infoProduct col-md-8">
                     <div style="display:flex">
                         <span class="nameProduct">`+product.name+`</span>
@@ -472,7 +520,14 @@ function renderFormWarehouse(products){
                         <span class="priceProduct" style="margin-right:20px;">Đơn giá:   `+product.price+`</span>
                         <span class="costProduct" style="margin-right:20px;">Giảm giá:   `+product.percentSale+`</span>
                     </div>
-                    <span class="qtyProduct">Số lượng:   `+product.qty+`</span>
+                    <div style="display:flex">
+                        <span class="qtyProduct" style="margin-right:20px;">Số lượng:   `+product.qty+`</span>
+                        <label class="switch" >
+                            <input class="checkHide" type="checkbox" `+((product.hide==1)?``:`checked`)+` >
+                            <span class="slider round"></span>
+                        </label>
+                        <span style="margin-left:10px;" class="statusHide">`+((product.hide==1)?`Sản phẩm đang bị ẩn`:`Sản phẩm đang công khai`)+`</span>
+                    </div>
                 </div>
                 <div class="option col-md-3">
                     <div style="display: flex;flex-direction: column;align-items: flex-end;justify-content: space-between;">
@@ -488,10 +543,27 @@ function renderFormWarehouse(products){
             </div>
         </div>
         `
+        
     }
+    document.getElementById('amountOfProductWarehouse').innerHTML=products.length;
+    //console.log(products.length);
+    let hides=document.querySelectorAll('.statusHide');
+    list.querySelectorAll('.checkHide').forEach((el,index)=>{
+        el.addEventListener('change',(event)=>{
+            let status=(!event.target.checked)?1:0;
+            if (status==1){
+                hides[index].innerHTML='Sản phẩm đang bị ẩn'
+            }
+            else hides[index].innerHTML='Sản phẩm đang công khai'
+            updateStatusHide(products[index].id,status);
+            
+        })
+    })
     
         
 }
+
+
 
 function newModal({time=8000,content='',ok=''}){
     let modal =document.getElementById('modalGroup');
@@ -533,6 +605,12 @@ function removeProduct(id){
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
         console.log(this.responseText);
+        if (this.responseText){
+            loadDataByForm(1);
+            toastnew('Đã xóa thành công 1 sản phẩm','success');
+        }
+        else toastnew('Đã xóa sản phẩm thất bại','danger');
+        
       }
     xmlhttp.open("POST", "./assets/php/adminDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
@@ -569,18 +647,32 @@ function logout(){
     document.cookie =  'kdksid=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
     window.location="./loginAdmin.php";
 }
+var pathImg=['','','',''];
+var names=['','','',''];
 
-function openBrowser(){
-    let inputFile=document.getElementById('inputfile');
+function openBrowser(index){
+    let inputFile=document.getElementById('chooseImage_'+index);
+    let img = document.querySelectorAll('.groupImageInfoProduct img');
+    console.log(img);
     inputFile.click();
-    inputFile.addEventListener('change', function() {
+    inputFile.addEventListener('change', function(event) {
         if (this.files && this.files[0]) {
-            var img = document.querySelector('.imgInfoProduct .imgProduct');
-            img.onload = () => {
-                URL.revokeObjectURL(img.src);  // no longer needed, free memory
+            
+            img[index].onload = () => {
+                URL.revokeObjectURL(img[index].src);  // no longer needed, free memory
             }
   
-            img.src = URL.createObjectURL(this.files[0]); // set src to blob url
+            img[index].src = URL.createObjectURL(this.files[0]);
+            names[index]=this.files[0]['name'];
+            //pathImg[index]=event.target.value;
+            var fReader = new FileReader();
+            fReader.readAsDataURL(this.files[0]);
+            fReader.onloadend = function(event){
+                //pathImg=event.target.result;
+                pathImg[index] = event.target.result.replace(/[\r\n]/gm, '');
+                
+            }
+            
         }
     });
 }
@@ -610,7 +702,9 @@ function getCategoriesForForm(name,data){
         if (this.responseText)
         {
             categories= JSON.parse(this.responseText);
-            renderFormInfoProduct(name,data)
+            if (name=='.view .modifyProduct') 
+            getImageOther(name,data);
+            else renderFormInfoProduct(name,data)
 
         }
       }
@@ -619,15 +713,40 @@ function getCategoriesForForm(name,data){
     xmlhttp.send("getCategory=1");
 }
 
+function getImageOther(name,data){
+   // console.log(data.id);
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        console.log(this.responseText);
+        if (this.responseText)
+        {
+            let imgOther= JSON.parse(this.responseText);
+            data['imgOther']=imgOther;
+            
+
+        }
+        renderFormInfoProduct(name,data);
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getImageOther="+data.id);
+}
+
 function addProduct(){
     let inputs=document.querySelectorAll('.addProduct .contentTab input');
     let texts=document.querySelectorAll('.addProduct .contentTab textarea');
     let select=document.querySelector('.addProduct .contentTab select');
+    names=names.filter(name=>name!='');
+    pathImg=pathImg.filter(path=>path!='');
+    
+
     let status=0;
     if (inputs[3].value==0) status=0;
     else
     if (inputs[3].value<20) status=1;
     if (inputs[3].value>=20) status=2;
+    console.log(names);
+    console.log(pathImg);
     const dbParam = JSON.stringify({
         id:createID(),
         name:inputs[0].value,
@@ -638,17 +757,23 @@ function addProduct(){
         descriptionShort:texts[1].value,
         cid:select.value,
         status:status,
-        img:'./assets/img/sp6.webp',
+        img:names,
+        path:pathImg,
         root:'Đang cập nhật'
 
     });
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
         console.log(this.responseText);
+        if (this.responseText){
+            changeForm(1);
+            toastnew('Đã thêm thành công 1 sản phẩm','success');
+        }
+        else toastnew('Đã thêm sản phẩm thất bại','danger');
       }
     xmlhttp.open("POST", "./assets/php/adminDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-    xmlhttp.send("addProduct=" + dbParam);
+    xmlhttp.send('addProduct='+dbParam);
 }
 
 function saveProduct(){
@@ -660,7 +785,11 @@ function saveProduct(){
     else
     if (inputs[3].value<20) status=1;
     if (inputs[3].value>=20) status=2;
-    console.log(modifiedProduct.id);
+    names=names.filter(name=>name!='');
+    pathImg=pathImg.filter(path=>path!='');
+    console.log(pathImg);
+    console.log(names);
+    //console.log(modifiedProduct.id);
     const dbParam = JSON.stringify({
         id:modifiedProduct.id,
         name:inputs[0].value,
@@ -671,13 +800,19 @@ function saveProduct(){
         descriptionShort:texts[1].value,
         cid:select.value,
         status:status,
-        img:'./assets/img/sp6.webp',
+        img:names,
+        path:pathImg,
         root:'Đang cập nhật'
 
     });
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
         console.log(this.responseText);
+        if (this.responseText){
+            changeForm(1);
+            toastnew('Đã cập nhật thành công 1 sản phẩm','info');
+        }
+        else toastnew('Đã cập nhật sản phẩm thất bại','warning');
       }
     xmlhttp.open("POST", "./assets/php/adminDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
@@ -765,4 +900,44 @@ function getLocation(){
     xmlhttp.send("getLocation=1");
 }
 
+function getCategories(){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            const categories=JSON.parse(this.responseText);
+            optionCategories.innerHTML='<option value="-1">Tất cả danh mục</option>'
+            for (let c of categories)
+            optionCategories.innerHTML+='<option value="'+c.cid+'">'+c.name+'</option>'
+
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getCategoriesProduct=1");
+}
+
+function updateStatusHide(pid,status){
+    const dbParam=JSON.stringify({pid:pid,status:status});
+
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            console.log(this.responseText);
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("updateStatusHide="+dbParam);
+}
+
+function toastnew(content,type){
+    document.querySelector(".toastnew").innerHTML=`<div class="alert alert-`+type+`" role="alert">
+                <i class="bi bi-check-circle-fill" role="img" aria-label="Success:"></i> `+content+`
+                </div>`;
+    setTimeout(()=>{
+        document.querySelector(".toastnew").innerHTML='';
+    },3000)
+}
 

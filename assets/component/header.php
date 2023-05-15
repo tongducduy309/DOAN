@@ -16,50 +16,86 @@
           script.src=path+'./assets/vendor/bootstrap/js_bs.js';
           body.appendChild(script);
       }
-      var carts=[];
-      function loadDataCart(cartTemporary){
-    carts=convertProducts(cartTemporary);
-    totalPriceCart();
+      var carts=[],uid;
+
+    function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for(let i = 0; i <ca.length; i++) {
+      let c = ca[i];
+      while (c.charAt(0) == ' ') {
+        c = c.substring(1);
+      }
+      if (c.indexOf(name) == 0) {
+        return c.substring(name.length, c.length);
+      }
     }
-      function convertProducts(pdts){
-    let product=[];
-    let products=pdts.split("||");
-    for (let pdt of products){
-        let p=pdt.split("//");
-        // $row["id"],$row["name"],$row["price"],$row["percentSale"],$row["img"],$row["root"],$row["qty"],$row["status"],$row["description"],$row['descriptionShort'],$row["cid"],$row["type"],$row["imgOther"]
-        product.push({
-            id:p[0],
-            name:p[1],
-            price:p[2],
-            percentSale:p[3],
-            img:p[4],
-            qty:p[6]
-        })  
-    }
-    return product;
-    
-    
-    //console.log(product);
-    //
-    
-    
-  
+    return "";
   }
+    
+
+    function getCart(){
+      let cookie=JSON.parse(getCookie('kdkuid'));
+      const xmlhttp = new XMLHttpRequest();
+      xmlhttp.onload = function() {
+          if (this.responseText)
+          {
+              carts=JSON.parse(this.responseText);
+              renderCart(carts);
+          }
+        }
+      xmlhttp.open("POST", "./assets/php/loadDB.php");
+      xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+      xmlhttp.send("getCart="+cookie.uid);
+    }
+
+    function updateQtyOfCart(pid,qty){
+      let cookie=JSON.parse(getCookie('kdkuid'));
+      const data=JSON.stringify({uid:cookie.uid,pid:pid,qty:qty})
+      const xmlhttp = new XMLHttpRequest();
+      xmlhttp.onload = function() {
+          if (this.responseText)
+          {
+              
+          }
+        }
+      xmlhttp.open("POST", "./assets/php/loadDB.php");
+      xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+      xmlhttp.send("updateQtyOfCart="+data);
+    }
+
+    function deleteItemCart(pid){
+      let cookie=JSON.parse(getCookie('kdkuid'));
+      const data=JSON.stringify({uid:cookie.uid,pid:pid})
+      const xmlhttp = new XMLHttpRequest();
+      xmlhttp.onload = function() {
+          if (this.responseText)
+          {
+              
+          }
+        }
+      xmlhttp.open("POST", "./assets/php/loadDB.php");
+      xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+      xmlhttp.send("deleteItemCart="+data);
+    }
+      
     function totalPriceCart(){
       let total=0;
       for (let c of carts) total+=(c.price-c.price*c.percentSale/100)*c.qty;
       document.getElementById("valueTotalBill").innerHTML=formatNumber(total);
     }
-      function addListenerForBtnQtyItemProduct(pdts){
-        products=pdts.split("||");
+    
+      function addListenerForBtnQtyItemProduct(products){
         
         buttonsAdd=document.querySelectorAll(".buttonAdd");
         buttonsAdd.forEach((element,index) => {
           element.addEventListener("click",function(){
-            let id=products[index].split("//")[0];
-            let input=document.getElementById("input_"+id);
+            //let id=ids[index].split("//")[0];
+            let input=document.getElementById("input_"+products[index].id);
             let value=input.value;
             value++;
+            updateQtyOfCart(products[index].id,value);
             carts[index].qty=value;
             totalPriceCart();
             input.setAttribute("value",value);
@@ -68,10 +104,11 @@
         buttonsSub=document.querySelectorAll(".buttonSub");
         buttonsSub.forEach((element,index) => {
           element.addEventListener("click",function(){
-            let id=products[index].split("//")[0];
-            let input=document.getElementById("input_"+id);
+           // let id=products[index].id.split("//")[0];
+            let input=document.getElementById("input_"+products[index].id);
             let value=input.value;
             if(value>1)value--;
+            updateQtyOfCart(products[index].id,value);
             carts[index].qty=value;
             totalPriceCart();
             input.setAttribute("value",value);
@@ -81,10 +118,11 @@
         buttonsDelete=document.querySelectorAll(".buttonDelete");
         buttonsDelete.forEach((element,index) => {
           element.addEventListener("click",function(){
-            let id=products[index].split("//")[0];
-            list_products.removeChild(document.getElementById(id));
+           // let id=products[index].id.split("//")[0];
+           deleteItemCart(products[index].id);
+            list_products.removeChild(document.getElementById(products[index].id));
             carts.splice(index, 1);
-            console.log(carts);
+            
             totalPriceCart();
           })
           
@@ -114,71 +152,7 @@
 
     include($path.'./assets/php/connectDB.php');
     
-    class itemC{
-      public $name='',$cid='';
-  
-      public function __construct($cid,$name)
-      {
-        $this->name = $name;
-        $this->cid=$cid;
-      }
-    }
-
-    class productC{
-      public $id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$descriptionShort,$cid,$type,$imgOther;
-  
-      public function __construct($id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$descriptionShort,$cid,$type,$imgOther)
-      {
-        $this->name = $name;
-        $this->id = $id;
-        $this->img = $img;
-        $this->imgOther = $imgOther;
-        $this->price = $price;
-        $this->qty = $qty;
-        $this->type = $type;
-        $this->percentSale = $percentSale;
-        $this->root = $root;
-        $this->status = $status;
-        $this->description = $description;
-        $this->descriptionShort = $descriptionShort;
-        $this->cid = $cid;
-      }
-  
-      public function __toString(){
-        //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
-        return $this->id.'//'.$this->name.'//'.$this->price.'//'.$this->percentSale.'//'.$this->img.'//'.$this->root.'//'.$this->qty.'//'.$this->status.'//'.$this->description.'//'.$this->descriptionShort.'//'.$this->cid.'//'.$this->type.'//'.$this->imgOther;
-      }
-  
-      
-    }
-
-    class billsC{
-      public $uid,$bid,$qty,$value,$status,$nameCustomer,$phoneCustomer,$addressCustomer,$email,$date,$datePaid,$method,$temp,$feeTransport;
-  
-      public function __construct($uid,$bid,$qty,$value,$status,$nameCustomer,$phoneCustomer,$addressCustomer,$email,$date,$datePaid,$method,$temp,$feeTransport)
-      {
-        $this->uid = $uid;
-        $this->bid = $bid;
-        $this->qty = $qty;
-        $this->value = $value;
-        $this->status = $status;
-        $this->nameCustomer = $nameCustomer;
-        $this->phoneCustomer = $phoneCustomer;
-        $this->addressCustomer = $addressCustomer;
-        $this->email = $email;
-        $this->date = $date;
-        $this->datePaid = $datePaid;
-        $this->method = $method;
-        $this->temp = $temp;
-        $this->feeTransport = $feeTransport;
-      }
-  
-      public function __toString(){
-        return $this->uid.'//'.$this->bid.'//'.$this->qty.'//'.$this->value.'//'.$this->status.'//'.$this->nameCustomer.'//'.$this->phoneCustomer.'//'.$this->addressCustomer.'//'.$this->email.'//'.$this->date.'//'.$this->datePaid.'//'.$this->method.'//'.$this->temp.'//'.$this->feeTransport;
-      }
-  
-      
-    }
+    
 
     function formatNumber($n){
       $s=$n."";
@@ -201,31 +175,22 @@
       
     
 
-    function implodeArray($array){
-      $s="";
-      if ($array!=null)
-      for ($i=0;$i<count($array);$i++){
-        $s.=$array[$i];
-        if ($i!=count($array)-1)$s.='||';
-      }
-      // if (count($array)>1)
-      // $s=substr($s,0,strlen($s)-2);
-      return $s;
-    }
+   
     
     
-        $categories = getCategories();
-    
+        $categories = json_decode(getCategories());
+      $cart=[];
       
       if(isset($_COOKIE["kdkuid"])) {
+        
         $user= json_decode($_COOKIE['kdkuid'],false) ;
         include($path.'./assets/php/loadDB.php');
-        $cart=getCart($user->uid);
+        $cart=json_decode(getCart($user->uid));
       
         $linksVerify=$links['profile'];
       }
       else $linksVerify= $links['verify'];
-        $products=getProducts();
+        //$products=getProducts();
         $key='';
         if (isset($_GET['key']))
         {
@@ -330,48 +295,12 @@
         </div>
         <div class="offcanvas-body">
           <div class="list_products" id="list_products">
-            <?php
-            function totalBill($cart){
-              $totalBill=0;
-              if (!empty($cart)) foreach ($cart as $product) $totalBill=$totalBill+($product->price-$product->price*$product->percentSale/100)*$product->qty;
-              return $totalBill;
-            }
-            if (!empty($cart)){
-            foreach ($cart as $product)
-            echo '<div class="product-item" id="'.$product->id.'">
-            <img src="'.$path.$product->img.'" alt="">
-            <div class="product-item-content">
-              <a href="" class="name">'.$product->name.'</a>
-              <div style="display: flex;justify-content: space-between;">
-                <span>Số lượng:</span>
-                <span class="price">'.formatNumber($product->price-$product->price*$product->percentSale/100).'</span>
-              </div>
-              <div style="display: flex;justify-content: space-between;">
-                <div class="counting-number" style="display: flex;justify-content: space-between;width: 40%;">
-                  
-                  <div class="buttonSub">
-                    <span>-</span>
-                  </div>
-                  <input type="text" id="input_'.$product->id.'" value="'.$product->qty.'">
-                  <div class="buttonAdd">
-                    <span>+</span>
-                  </div>
-                </div>
-                <span class="buttonDelete">XÓA</span>
-              </div>
-            </div>
-          </div>';
-          $totalBill=totalBill($cart);
-        }else{
-          $totalBill=0;
-          echo '<span style="text-align:center">Chọn sản phẩm để bỏ thêm vào giỏ</span>';
-        }
-            ?>
+            
           </div>
           <div class="buttonNvalue">
             <div class="value" style="display: flex;justify-content: space-between;height: 20%;">
               <span>Tổng:</span>
-              <span class="valueBill" id="valueTotalBill" style="color: #dc2028;"><?php echo formatNumber($totalBill);?></span>
+              <span class="valueBill" id="valueTotalBill" style="color: #dc2028;"></span>
             </div>
             <?php
             echo '<button type="button" class="btn" style="width: 100%;margin-top: 10%;padding: 3% 0;background-color: #9c8350;color: #fff;" data-bs-dismiss="offcanvas" onclick=submitCart("'.isset($_COOKIE["kdkuid"]).'")><span>Thanh toán</span></button>';
@@ -446,9 +375,58 @@
     }
     return s+rs;
   }
+  function toastnew(content,type){
+    document.querySelector(".toastnew").innerHTML=`<div class="alert alert-`+type+`" role="alert">
+                <i class="bi bi-check-circle-fill" role="img" aria-label="Success:"></i> `+content+`
+                </div>`;
+    setTimeout(()=>{
+        document.querySelector(".toastnew").innerHTML='';
+    },3000)
+}
+  getCart();
+
+  function renderCart(products){
+    let list= document.getElementById('list_products');
+    list.innerHTML='';
+    for (let product of products){
+      list.innerHTML+=`
+      <div class="product-item" id="`+product.id+`">
+        <img src="`+product.img+`" alt="">
+        <div class="product-item-content">
+          <a href="./detailProduct.php?pid=`+product.id.replace('#','%23')+`" class="name">`+product.name+`</a>
+          <div style="display: flex;justify-content: space-between;">
+            <span>Số lượng:</span>
+            <span class="price">`+formatNumber(product.price-product.price*product.percentSale/100)+`</span>
+          </div>
+          <div style="display: flex;justify-content: space-between;">
+            <div class="counting-number" style="display: flex;justify-content: space-between;width: 40%;">
+              
+              <div class="buttonSub">
+                <span>-</span>
+              </div>
+              <input type="text" id="input_`+product.id+`" value="`+product.qty+`">
+              <div class="buttonAdd">
+                <span>+</span>
+              </div>
+            </div>
+            <span class="buttonDelete">XÓA</span>
+          </div>
+        </div>
+      </div>
+      `
+    }
+    addListenerForBtnQtyItemProduct(products);
+    totalPriceCart();
+      
+  }
   </script>
     <?php
-    echo '<script type="text/javascript">addListenerForBtnQtyItemProduct("'.implodeArray($products).'");</script>';
-    echo '<script type="text/javascript">loadDataCart("'.implodeArray($cart).'");</script>'; 
+    if (!empty($cart))
+    {
+      $arr=[];
+      foreach ($cart as $c) array_push($arr,$c->id);
+      echo '<script type="text/javascript">addListenerForBtnQtyItemProduct("'.implode(",",$arr).'");</script>';
+    }
+    // echo '<script type="text/javascript">loadDataCart("'.implodeArray($cart).'");</script>'; 
     ?>
     

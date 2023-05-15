@@ -21,10 +21,10 @@
   $path.='../';
   include($path.'./assets/component/header.php');
 
-    $products=getProducts();
+   // $products=json_decode(getProducts());
   ?>
     
-  <section>
+  <div>
       <div id="carouselExampleIndicators" class="carousel slide" style="height: max-content;">
         <div class="carousel-indicators">
           <!-- <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button> -->
@@ -62,9 +62,9 @@
           <p>Dụng cụ văn phòng</p>
         </a>
       </div>
-    </section>
+    </div>
 
-    <section class="flashSale" style="position: relative;">
+    <div class="flashSale" style="position: relative;">
       <div class="title" style="width: 100%;text-align: center;margin-bottom:10px">
         <img src="./assets/img/flashsale_title.webp" alt="">
       </div>
@@ -86,13 +86,13 @@
                 <img src="'.$product->img.'" alt="">
               </div>
               <a class="flashSale-name_product">
-                Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
+              '.$product->name.'
               </a>
               <div class="flashSale-price">
                 <span class="flashSale-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
                 <span class="flashSale-price_product">'.$product->price.'</span>
               </div>
-              <div class="flashSale-button_click-product">
+              <div class="flashSale-button_click-product" onclick="'.(isset($_COOKIE["kdkuid"])?'addToCart(`'.$user->uid.'`,`'.$product->id.'`)':'toastnew(`Bạn chưa đăng nhập tài khoản`,`danger`)').'">
                 <i class="fa-regular fa-basket-shopping"></i>
                 <span>Thêm vào giỏ</span>
               </div>
@@ -101,9 +101,9 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="productHighlight" style="position: relative;margin: 70px 0 0 0;padding:100px 0 0 0;background:url(./assets/img/backgroundProductHighlight.webp) no-repeat">
+    <div class="productHighlight w-100" style="position: relative;height:100vh ;margin-top: 70px;padding-top:100px;background:url(./assets/img/backgroundProductHighlight.webp) no-repeat center;">
       <div class="title" style="width: 100%;text-align: center;margin-bottom:50px;">
         <h1 style="color:#494949">SẢN PHẨM NỔI BẬT</h1>
       </div>
@@ -123,7 +123,7 @@
                   <img src="'.$product->img.'" alt="">
                 </div>
                 <a class="highlight-name_product">
-                  Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
+                '.$product->name.'
                 </a>
                 <div class="highlight-price">
                   <span class="highlight-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
@@ -138,12 +138,12 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="productforYou" style="position: relative;padding-top: 100px;">
+    <div class="productforYou" style="position: relative;padding-top: 100px;">
       <div class="title" style="width: 100%;text-align: center;margin-bottom:50px;">
         <h1 style="color:#494949">VĂN PHÒNG PHẨM CHO BẠN</h1>
-        <div class="tabs">
+        <!-- <div class="tabs">
           <div class="container_tabs">
             <div class="tab active">
               <span>Sách</span>
@@ -152,7 +152,7 @@
               <span>Vở</span>
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
       <div style="display: flex;justify-content: center;background-color:transparent">
         
@@ -211,10 +211,10 @@
           </div> -->
         </div>
       </div>
-    </section>
-    <section class="service" style="position: relative;background:url(./assets/img/bg_service.webp) no-repeat;">
+    </div>
+    <div class="service" style="position: relative;background:url(./assets/img/bg_service.webp) no-repeat center;">
       <div style="width:100%;height:80%;position: relative;">
-        <div class="contanier" style="width: 80%;position:absolute;left:50%;transform:translateX(-50%)">
+        <div class="contanier" style="width: 80%;">
           <div class="row justify-content-center" style="height:100%;">
             <div class="col-5" style="text-align: center;color: #494949;">
               <h1 style="font-size:1.9rem;text-align: left;">DỊCH VỤ CỦA CHÚNG TÔI</h1>
@@ -255,17 +255,16 @@
                 </div>
               </div>
             </div>
-            <div class="col-4" style="height:100%">
-              <img src="./assets/img/img_people.webp" alt="" style="height:100%;object-fit: fill;">
+            <div class="col-4">
+              <img src="./assets/img/img_people.webp" alt="" style="object-fit: contain;">
             </div>
           </div>
         </div>
       </div>
-      <div style="width:100%;height:20%;position: relative;">
-        <form class="formSubmitEmail">
+      <div class="formSubmitEmail">
           <h1 style="text-align: center;color:#fff;font-size: 2rem;">Đăng ký email để nhận được ưu đãi mới nhất của chúng tôi</h1>
           <h6 style="text-align: center;color:#fff;font-style: italic;font-weight: 400;">Rất hân hạnh được phục vụ bạn. Chúc bạn có trải nghiệm tuyệt vời về dịch vụ của Stationery</h6>
-          <div style="position: relative;width: 100%;">
+          <div style="position: relative;width: 100%;display: flex;justify-content: center;">
             <div class="submitEmail">
               <div class="input">
                 <input type="text" placeholder="Nhập email của bạn tại đây...">
@@ -273,16 +272,17 @@
               <button>ĐĂNG KÝ NGAY</button>
             </div>
           </div>
-        </form>
-      </div>
+        </div>
       
-    </section>
-    <script src="./assets/vendor/jquery/jquery.js"></script>
-    <script src="./assets/js/js_index.js"></script>
+    </div>
+    
+    <div></div>
     <?php 
     include($path.'./assets/component/footer.php');
 
     ?>
+    <script src="./assets/vendor/jquery/jquery.js"></script>
+    <script src="./assets/js/js_index.js"></script>
     
 </body>
 </html>

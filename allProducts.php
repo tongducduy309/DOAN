@@ -190,7 +190,7 @@
     <script src="./assets/vendor/jquery/jquery.js"></script>
     <script src="./assets/js/js_allProducts.js"></script>
     <?php 
-    echo '<script type="text/javascript">convertProducts("'.implodeArray($products).'");</script>'; 
+    //echo '<script type="text/javascript">convertProducts("'.implodeArray($products).'");</script>'; 
     $fll=true;
     $key='';
     $cid='none';
@@ -218,8 +218,8 @@
     }
     
      if($fll)
-     echo '<script type="text/javascript">setViewIndex(1);</script>'; 
-     else echo '<script type="text/javascript">loadProductFromFilter("'.$key.'","'.$cid.'","'.$prices.'","'.$sort.'");</script>'; 
+     echo '<script type="text/javascript">getProduct(1);</script>'; 
+     else echo '<script type="text/javascript">getProduct({key:"'.$key.'",cids:"'.$cid.'",prices:"'.$prices.'",sort:"'.$sort.'"});</script>'; 
       // if (isset($_GET['cid'])) {
       //   $products=getProducts();
       //   echo '<script type="text/javascript">convertProducts("'.implodeArray($products).'");</script>'; 

@@ -28,6 +28,7 @@
                         'email'=>$row["email"],
                         'address'=>$row["address"],
                         'phone'=>$row["phone"],
+                        'lid'=>$row["lid"]
                     );
                     
                     
@@ -43,16 +44,16 @@
             echo null;
         }
     }
-    if (isset($_GET['login'])){
+    if (isset($_POST['login'])){
         try{
             // Check connection
             if ($conn->connect_error) {
             die("Connection failed: " . $conn->connect_error);
             }
             else{
-                $us=$_GET['username'];
-                $pw=$_GET['password'];
-                $sql = "SELECT * FROM users WHERE username='".$us."' AND password='".$pw."'";
+                header("Content-Type: application/json; charset=UTF-8");
+                $login=json_decode($_POST['login']);
+                $sql = "SELECT * FROM users WHERE username='".$login->username."' AND password='".$login->password."'";
                 $result = $conn->query($sql);
                 
                 if ($result->num_rows > 0) {
@@ -63,10 +64,11 @@
                         'username'=>$row["username"],
                         'password'=>$row["password"],
                         'name'=>$row["name"],
+                        'lid'=>$row["lid"]
                     );
                     
-                    setcookie("kdkuid", json_encode($info), time() + (86400 * 30), "/");
-                    echo $row["uid"];
+                    setCookieData($info);
+                    echo "Success";
                 }
                 } else {
                 echo null;
@@ -78,6 +80,9 @@
         }
         $conn->close();
     }
+    function setCookieData($info){
+        setcookie("kdkuid", json_encode($info), time() + (86400 * 30), "/");
+    }
     if (isset($_POST['updateus'])){
         try{
             // Check connection
@@ -87,8 +92,8 @@
             else{
                 header("Content-Type: application/json; charset=UTF-8");
                 $user=json_decode($_POST['updateus']);
-                $sql = "UPDATE users SET name='".$user->name."' ,phone='".$user->phone."' ,email='".$user->email."' ,address='".$user->address."' WHERE uid='".$user->uid."'";
-        
+                $sql = "UPDATE users SET name='".$user->name."' ,phone='".$user->phone."' ,email='".$user->email."' ,address='".$user->address."', lid='".$user->lid."' WHERE uid='".$user->uid."'";
+                setCookieData($user);
                 $result = $conn->query($sql);
                 
             }
@@ -109,6 +114,26 @@
                 header("Content-Type: application/json; charset=UTF-8");
                 $user=json_decode($_POST['registerus']);
                 $sql = "INSERT INTO users(`username`, `password`, `name`, `email`, `address`, `phone`, `point`) VALUES ('".$user->username."','".$user->password."','".$user->name."','".$user->email."','','".$user->phone."',0)";
+                $result = $conn->query($sql);
+                
+            }
+        }
+        catch (Exception $e){
+            echo null;
+        }
+        $conn->close();
+    }
+    if (isset($_POST['updateLocation'])){
+        try{
+            // Check connection
+            if ($conn->connect_error) {
+            die("Connection failed: " . $conn->connect_error);
+            }
+            else{
+                header("Content-Type: application/json; charset=UTF-8");
+                $user=json_decode($_POST['updateLocation']);
+                setCookieData($user);
+                $sql = "UPDATE `users` SET `lid`='".$user->lid."' WHERE uid='".$user->uid."'";
                 $result = $conn->query($sql);
                 
             }

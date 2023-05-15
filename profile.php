@@ -38,7 +38,7 @@
         $path.='../';
         include($path.'./assets/component/header.php');
         include($path.'./assets/php/connectUser.php');
-        $bills=getBills($user->uid);
+       // $bills=getBills($user->uid);
         $user=json_decode(getUser($user->uid));
         
     
@@ -46,7 +46,7 @@
     
     
     
-    <div style="margin: 40px 0;">
+    <div style="margin: 40px 0;min-height: 315px;">
         <div class="contain" style="box-shadow: 0px 3px 25px 0px rgba(31,38,67,0.1);border-radius: 20px;padding: 30px !important;margin-bottom: 20px;">
             
             <div class="row">
@@ -87,6 +87,12 @@
                         <div class="block row">
                             <strong class="col-md-3">Địa chỉ</strong>
                             <input class="col-md-7" type="text" value="<?php echo $user->address?>">
+                        </div>
+                        <div class="block row">
+                            <strong class="col-md-3">Khu vực</strong>
+                            <select class="col-md-7 form-select" aria-label="Default select example" style="width:auto;" id="selectLocation" disabled>
+                                
+                            </select>
                         </div>
                     </div>
                     <div class="form ">
@@ -251,19 +257,23 @@
     <script src="./assets/js/js_profile.js"></script>
     <script>
         function save(){
-            
+            let select = document.getElementById('selectLocation');
             if (!allow){
                 let inputs = document.querySelectorAll('.info .block input');
+                
+              
                 let data={
                     uid:<?php echo $user->uid ?>,
                     name:inputs[0].value,
                     phone:inputs[1].value,
                     email:inputs[2].value,
                     address:inputs[3].value,
+                    lid:select.value
                 }
                 allow=!allow;
                 btnSaveEdit[formCurrent].innerHTML='<strong>Chỉnh sửa</strong>';
                 iconPassword.style.display='none';
+                select.disabled=true;
                 allowWriteInput();
                 saveInfo(data);
             }
@@ -272,12 +282,12 @@
                 allowWriteInput();
                 btnSaveEdit[formCurrent].innerHTML='<strong>Lưu</strong>';
                 iconPassword.style.display='block';
+                select.disabled=false;
             }
         }
     </script>
     <?php
-    echo '<script type="text/javascript">convertBills("'.implodeArray($bills).'");</script>'; 
-    echo '<script type="text/javascript">changeStatus(0);</script>'; 
+    
     } else {
         echo '<script type="text/javascript">window.location="login&logup.php"</script>'; 
     }

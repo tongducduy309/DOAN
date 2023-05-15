@@ -6,35 +6,6 @@
 
     $GLOBALS['conn'] = new mysqli($servername, $username, $password, $dbname);
 
-    class ProductClass{
-        public $id,$name,$price,$img,$qty;
-    
-        public function __construct($id,$name,$price,$img,$qty)
-        {
-          $this->name = $name;
-          $this->id = $id;
-          $this->img = $img;
-          $this->price = $price;
-          $this->qty = $qty;
-        }
-    
-        public function __toString(){
-          //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
-          return $this->id.'//'.$this->name.'//'.$this->price.'//'.$this->img.'//'.$this->qty;
-        }
-
-    
-        
-      }
-      function implodeArrayy($array){
-        $s="";
-        if ($array!=null)
-        for ($i=0;$i<count($array);$i++){
-          $s.=$array[$i];
-          if ($i!=count($array)-1)$s.='||';
-        }
-        return $s;
-      }
     
     
     function getCategories(){
@@ -54,9 +25,12 @@
             // output data of each row
             $arr=array();
             while($row = $result->fetch_assoc()) {
-                array_push($arr,new itemC($row["cid"],$row["name"]));
+                array_push($arr,array(
+                    "cid"=>$row["cid"],
+                    "name"=>$row["name"]
+                ));
             }
-            return $arr;
+            return json_encode($arr);
             } else {
             return null;
             }
@@ -69,11 +43,7 @@
         
     }
 
-    function getProducts(){
-        $servername = "localhost";
-        $username = "root";
-        $password = "";
-        $dbname = "doan";
+    if (isset($_POST['getProduct'])){
         try{
             // Create connection
             $GLOBALS['conn'] = new mysqli($servername, $username, $password, $dbname);
@@ -85,7 +55,7 @@
             }
             //$sql=$_GET['sql'];
             else{
-                $sql = "SELECT * FROM products WHERE status>0";
+                $sql = "SELECT * FROM products WHERE hide==0";
                 $result = $GLOBALS['conn']->query($sql);
                 
                 if ($result->num_rows > 0) {
@@ -93,9 +63,24 @@
                 $arr=array();
                 while($row = $result->fetch_assoc()) {
                     //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
-                    array_push($arr,new productC($row["id"],$row["name"],$row["price"],$row["percentSale"],$row["img"],$row["root"],$row["quantity"],$row["status"],$row["description"],$row['descriptionShort'],$row["cid"],$row["type"],$row["imgOther"]));
+                    array_push($arr,array(
+                        'id'=>$row["id"],
+                        'name'=>$row["name"],
+                        'price'=>$row["price"],
+                        'percentSale'=>$row["percentSale"],
+                        'img'=>$row["img"],
+                        'root'=>$row["root"],
+                        'qty'=>$row["quantity"],
+                        'status'=>$row["status"],
+                        'description'=>$row["description"],
+                        'descriptionShort'=>$row['descriptionShort'],
+                        'cid'=>$row["cid"],
+                        'type'=>$row["type"],
+                        'imgOther'=>$row["imgOther"],
+                        'hide'=>$row["hide"]
+                    ));
                 }
-                return $arr;
+                echo json_encode($arr);
                 } else {
                 return null;
                 }
@@ -107,9 +92,55 @@
         
     }
 
+    if (isset($_POST['getDetailProduct'])){
+        try{
+            // Check connection
+            if ($GLOBALS['conn']->connect_error) {
+            die("Connection failed: " . $GLOBALS['conn']->connect_error);
+            }
+            else{
+                header("Content-Type: application/json; charset=UTF-8");
+                $pid=$_POST['getDetailProduct'];
+                $sql = "SELECT * FROM products WHERE id='".$pid."' AND hide=0";
+                $result = $GLOBALS['conn']->query($sql);
+                
+                if ($result->num_rows > 0) {
+                // output data of each row
+                while($row = $result->fetch_assoc()) {
+                    $arr=array(
+                        'id'=>$row["id"],
+                        'name'=>$row["name"],
+                        'price'=>$row["price"],
+                        'percentSale'=>$row["percentSale"],
+                        'img'=>$row["img"],
+                        'root'=>$row["root"],
+                        'qty'=>$row["quantity"],
+                        'status'=>$row["status"],
+                        'description'=>$row["description"],
+                        'descriptionShort'=>$row['descriptionShort'],
+                        'cid'=>$row["cid"],
+                        'type'=>$row["type"],
+                        'imgOther'=>$row["imgOther"],
+                        'hide'=>$row["hide"]
+                    );
+                    
+                }
+                
+                echo json_encode($arr);
+                } else {
+                echo null;
+                }
+            }
+        }
+        catch (Exception $e){
+            echo null;
+        }
+        $GLOBALS['conn']->close();
+    }
+
     
 
-    function getBills($uid){
+    if (isset($_POST['getBill'])){
         
         try{
             // Create connection
@@ -118,6 +149,7 @@
             if ($GLOBALS['conn']->connect_error) {
             die("Connection failed: " . $GLOBALS['conn']->connect_error);
             }
+            $uid=$_POST['getBill'];
             //$sql=$_GET['sql'];
             $sql = "SELECT * FROM bills WHERE uid='".$uid."'";
             $result = $GLOBALS['conn']->query($sql);
@@ -127,12 +159,27 @@
             $bills=array();
             while($row = $result->fetch_assoc()) {
                 
-                array_push($bills,new billsC($row["uid"],$row["bid"],$row["qty"],$row["value"],$row["status"],$row["nameCustomer"],$row["phoneCustomer"],$row["address"],$row["email"],$row["date"],$row["datePaid"],$row["method"],$row["temp"],$row["feeTransport"]));
+                array_push($bills,array(
+                    "uid"=>$row["uid"],
+                    "bid"=>$row["bid"],
+                    "qty"=>$row["qty"],
+                    "value"=>$row["value"],
+                    "status"=>$row["status"],
+                    "name"=>$row["nameCustomer"],
+                    "phone"=>$row["phoneCustomer"],
+                    "address"=>$row["address"],
+                    "email"=>$row["email"],
+                    "date"=>$row["date"],
+                    "datePaid"=>$row["datePaid"],
+                    "method"=>$row["method"],
+                    "temp"=>$row["temp"],
+                    "feeTransport"=>$row["feeTransport"]
+                ));
                 
                 
                 
             }
-            return $bills;
+            echo json_encode($bills);
             
             } else {
             return null;
@@ -165,12 +212,17 @@
                     // output data of each row
                     while($row = $result->fetch_assoc()) {
                         //$id,$name,$price,$img,$qty
-                        array_push($pdts,new ProductClass($row["pid"],$row["name"],$row["price"],$row["img"],$row["qty"])
-                        );
+                        array_push($pdts,array(
+                        "pid"=>$row["pid"],
+                        "name"=>$row["name"],
+                        "price"=>$row["price"],
+                        "img"=>$row["img"],
+                        "qty"=>$row["qty"]
+                        ));
                         
                         
                     }
-                    echo implodeArrayy($pdts);
+                    echo json_encode($pdts);
                     } else {
                     echo null;
                     }
@@ -181,6 +233,8 @@
         }
         $conn->close();
     }
+
+
 
     function deleteCart($uid,$pid){
         
@@ -267,6 +321,65 @@
                 $sql = "INSERT INTO bills(`uid`, `bid`, `qty`, `date`, `status`, `nameCustomer`, `phoneCustomer`, `address`, `email`, `datePaid`, `method`, `temp`, `feeTransport`, `value`) VALUES ('".$bill->uid."','".$bill->bid."','".$bill->qty."','".$bill->date."','0','".$bill->info->name."','".$bill->info->phone."','".$bill->info->address."','".'-'."','".$bill->datePaid."','".$bill->method."','".$bill->temp."','".$bill->feeTransport."','".($bill->temp+$bill->feeTransport)."')";
                 foreach($bill->products as $product)
                 addDetailBills($product,$bill->bid,$bill->uid);
+                $result = $conn->query($sql);
+                echo "Success";
+            }
+        }
+        catch (Exception $e){
+            echo null;
+        }
+        $conn->close();
+    }
+
+    if (isset($_POST['getImageOther'])){
+        try{
+            // Check connection
+            if ($GLOBALS['conn']->connect_error) {
+            die("Connection failed: " . $GLOBALS['conn']->connect_error);
+
+            }
+            //$sql=$_GET['sql'];
+            else{
+                $pid=$_POST['getImageOther'];
+                $sql = "SELECT * FROM imagestore WHERE pid='".$pid."'";
+                
+                $result = $GLOBALS['conn']->query($sql);
+                
+                if ($result->num_rows > 0) {
+                // output data of each row
+                $arr=array();
+                while($row = $result->fetch_assoc()) {
+                    //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
+                    array_push($arr,array(
+                        'img'=>$row["img"],
+                        'indexImg'=>$row["indexImg"],
+                    ));
+                }
+                
+                echo json_encode($arr);
+                } else {
+                return null;
+                }
+            }
+        }
+        catch (Exception $e){
+            return null;
+        }
+        $GLOBALS['conn']->close();
+    }
+
+    if (isset($_POST['addToCart'])){
+        try{
+            // Check connection
+            if ($conn->connect_error) {
+            die("Connection failed: " . $conn->connect_error);
+            }
+            else{
+                header("Content-Type: application/json; charset=UTF-8");
+                $cart=json_decode($_POST['addToCart']);
+                $sql = "INSERT INTO `cart`(uid, pid, qty) VALUES ('".$cart->uid."','".$cart->pid."','".$cart->qty."') on duplicate key update
+                qty = qty + values(qty)" ;
+                
                 $result = $conn->query($sql);
                 echo "Success";
             }

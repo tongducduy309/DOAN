@@ -73,8 +73,8 @@ background-color: #242424;
 }
 
 .toastnew{
-    position: absolute;
-    right: 0;
+    position: fixed;
+    right: 10px;
     width: max-content;
     height: max-content;
     top: 20px;
@@ -304,7 +304,8 @@ li{
     user-select: none;
 }
 #header .list_products .product-item img{
-    height: 100%;
+    height: 100px;
+    width: 100px;
     object-fit: fill;
     aspect-ratio: 1/1;
     margin-right: 10px;
@@ -331,6 +332,7 @@ li{
 #header .list_products .product-item .product-item-content .counting-number{
     border: 1px solid #9c8350;
     border-radius: 5px;
+    overflow: hidden;
 }
 
 #header .list_products .product-item .product-item-content .counting-number>div{

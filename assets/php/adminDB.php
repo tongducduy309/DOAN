@@ -6,106 +6,7 @@
 
     $GLOBALS['conn'] = new mysqli($servername, $username, $password, $dbname);
 
-    class ProductClass{
-        public $id,$name,$price,$img,$qty;
     
-        public function __construct($id,$name,$price,$img,$qty)
-        {
-          $this->name = $name;
-          $this->id = $id;
-          $this->img = $img;
-          $this->price = $price;
-          $this->qty = $qty;
-        }
-    
-        public function __toString(){
-          //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
-          return $this->id.'//'.$this->name.'//'.$this->price.'//'.$this->img.'//'.$this->qty;
-        }
-
-    
-        
-      }
-      function implodeArrayy($array){
-        $s="";
-        if ($array!=null)
-        for ($i=0;$i<count($array);$i++){
-          $s.=$array[$i];
-          if ($i!=count($array)-1)$s.='||';
-        }
-        return $s;
-      }
-    
-    
-    function getCategories(){
-        
-        try{
-            // Create connection
-            
-            // Check connection
-            if ($GLOBALS['conn']->connect_error) {
-            die("Connection failed: " . $GLOBALS['conn']->connect_error);
-            }
-            //$sql=$_GET['sql'];
-            $sql = "SELECT * FROM categories";
-            $result = $GLOBALS['conn']->query($sql);
-            
-            if ($result->num_rows > 0) {
-            // output data of each row
-            $arr=array();
-            while($row = $result->fetch_assoc()) {
-                array_push($arr,new itemC($row["cid"],$row["name"]));
-            }
-            return $arr;
-            } else {
-            return null;
-            }
-        }
-        catch (Exception $e){
-            $GLOBALS['fl']=false;
-            return null;
-            
-        }
-        
-    }
-
-    function getProducts(){
-        $servername = "localhost";
-        $username = "root";
-        $password = "";
-        $dbname = "doan";
-        try{
-            // Create connection
-            $GLOBALS['conn'] = new mysqli($servername, $username, $password, $dbname);
-            // Check connection
-            if ($GLOBALS['conn']->connect_error) {
-                $GLOBALS['fl']=false;
-            die("Connection failed: " . $GLOBALS['conn']->connect_error);
-
-            }
-            //$sql=$_GET['sql'];
-            else{
-                $sql = "SELECT * FROM products";
-                $result = $GLOBALS['conn']->query($sql);
-                
-                if ($result->num_rows > 0) {
-                // output data of each row
-                $arr=array();
-                while($row = $result->fetch_assoc()) {
-                    //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
-                    array_push($arr,new productC($row["id"],$row["name"],$row["price"],$row["percentSale"],$row["img"],$row["root"],$row["quantity"],$row["status"],$row["description"],$row['descriptionShort'],$row["cid"],$row["type"],$row["imgOther"]));
-                }
-                return $arr;
-                } else {
-                return null;
-                }
-            }
-        }
-        catch (Exception $e){
-            return null;
-        }
-        
-    }
 
     
 
@@ -181,6 +82,7 @@
                 $arr=array();
                 while($row = $result->fetch_assoc()) {
                     //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
+                    
                     array_push($arr,array(
                         'id'=>$row["id"],
                         'name'=>$row["name"],
@@ -194,7 +96,8 @@
                         'descriptionShort'=>$row['descriptionShort'],
                         'cid'=>$row["cid"],
                         'type'=>$row["type"],
-                        'imgOther'=>$row["imgOther"]
+                        'imgOther'=>$row["imgOther"],
+                        'hide'=>$row["hide"]
                     ));
                 }
                 echo json_encode($arr);
@@ -232,6 +135,7 @@
                         'name'=>$row["name"],
                     ));
                 }
+                
                 echo json_encode($arr);
                 } else {
                 return null;
@@ -242,6 +146,42 @@
             return null;
         }
         
+    }
+    if (isset($_POST['getImageOther'])){
+        try{
+            // Check connection
+            if ($GLOBALS['conn']->connect_error) {
+            die("Connection failed: " . $GLOBALS['conn']->connect_error);
+
+            }
+            //$sql=$_GET['sql'];
+            else{
+                $pid=$_POST['getImageOther'];
+                $sql = "SELECT * FROM imagestore WHERE pid='".$pid."'";
+                
+                $result = $GLOBALS['conn']->query($sql);
+                
+                if ($result->num_rows > 0) {
+                // output data of each row
+                $arr=array();
+                while($row = $result->fetch_assoc()) {
+                    //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
+                    array_push($arr,array(
+                        'img'=>$row["img"],
+                        'indexImg'=>$row["indexImg"],
+                    ));
+                }
+                
+                echo json_encode($arr);
+                } else {
+                return 'Empty';
+                }
+            }
+        }
+        catch (Exception $e){
+            return null;
+        }
+        $GLOBALS['conn']->close();
     }
 
     if (isset($_POST['getUser'])){
@@ -283,6 +223,35 @@
         
     }
 
+    function addImageOtherProduct($pid,$name,$path,$index){
+        try{
+            // Check connection
+            if ($GLOBALS['conn']->connect_error) {
+            die("Connection failed: " . $GLOBALS['conn']->connect_error);
+            }
+            else{
+                
+                $fileType = pathinfo($name, PATHINFO_EXTENSION); 
+                
+                // Allow certain file formats 
+                $allowTypes = array('jpg','png','jpeg','gif','webp'); 
+                if(in_array($fileType, $allowTypes)){ 
+                    // $imgContent = $fileName;
+                    $image = str_replace(' ','+',$path); 
+                $sql = "INSERT INTO `imagestore`(`pid`, `img`, `indexImg`) VALUES ('".$pid."','".$image."','".$index."')";
+                $result = $GLOBALS['conn']->query($sql);
+                echo "Success";
+            }
+            }
+                
+        }
+        catch (Exception $e){
+            echo 123;
+        }
+        //$GLOBALS['conn']->close();
+    }
+    
+
     if (isset($_POST['addProduct'])){
         try{
             // Check connection
@@ -292,17 +261,31 @@
             else{
                 header("Content-Type: application/json; charset=UTF-8");
                 $product=json_decode($_POST['addProduct']);
-                $sql = "INSERT INTO `products`(`id`, `name`, `price`, `percentSale`, `img`, `root`, `quantity`, `status`, `description`, `descriptionShort`, `cid`, `type`, `imgOther`) VALUES ('".$product->id."','".$product->name."','".$product->price."','".$product->percentSale."','".$product->img."','".$product->root."','".$product->qty."','".$product->status."','".$product->description."','".$product->descriptionShort."','".$product->cid."','','')";
+                $fileName = basename($product->img[0]); 
+                $fileType = pathinfo($fileName, PATHINFO_EXTENSION); 
                 
+                // Allow certain file formats 
+                $allowTypes = array('jpg','png','jpeg','gif','webp'); 
+                if(in_array($fileType, $allowTypes)){ 
+                    // $imgContent = $fileName;
+                    $image = str_replace(' ','+',$product->path[0]); 
+                $sql = "INSERT INTO `products`(`id`, `name`, `price`, `percentSale`, `img`, `root`, `quantity`, `status`, `description`, `descriptionShort`, `cid`, `type`) VALUES ('".$product->id."','".$product->name."','".$product->price."','".$product->percentSale."','".$image."','".$product->root."','".$product->qty."','".$product->status."','".$product->description."','".$product->descriptionShort."','".$product->cid."','')";
+                $paths=$product->path;
                 $result = $conn->query($sql);
+                for ($i=0;$i<count($paths);$i++)
+                    addImageOtherProduct($product->id,$product->img[$i],$paths[$i],$i);
                 echo "Success";
             }
+            }
+                
         }
         catch (Exception $e){
-            echo null;
+            echo 123;
         }
         $conn->close();
     }
+
+
     if (isset($_POST['saveProduct'])){
         try{
             // Check connection
@@ -312,11 +295,24 @@
             else{
                 header("Content-Type: application/json; charset=UTF-8");
                 $product=json_decode($_POST['saveProduct']);
-                $sql = "UPDATE `products` SET `name`='".$product->name."',`price`='".$product->price."',`percentSale`='".$product->percentSale."',`img`='".$product->img."',`root`='".$product->root."',`quantity`='".$product->qty."',`status`='".$product->status."',`description`='".$product->description."',`descriptionShort`='".$product->descriptionShort."',`cid`='".$product->cid."',`type`='',`imgOther`='' WHERE id='".$product->id."'";
+                $fileName = basename($product->img[0]); 
+                $fileType = pathinfo($fileName, PATHINFO_EXTENSION); 
                 
+                // Allow certain file formats 
+                $allowTypes = array('jpg','png','jpeg','gif','webp'); 
+                if(in_array($fileType, $allowTypes)){ 
+                    // $imgContent = $fileName;
+                    $image = str_replace(' ','+',$product->path[0]); 
+                $sql="DELETE FROM `imagestore` WHERE pid='".$product->id."'";
+                $result = $conn->query($sql);
+                $sql = "UPDATE `products` SET `name`='".$product->name."',`price`='".$product->price."',`percentSale`='".$product->percentSale."',`img`='".$image."',`root`='".$product->root."',`quantity`='".$product->qty."',`status`='".$product->status."',`description`='".$product->description."',`descriptionShort`='".$product->descriptionShort."',`cid`='".$product->cid."',`type`='' WHERE id='".$product->id."'";
+                $paths=$product->path;
+                for ($i=0;$i<count($paths);$i++)
+                    addImageOtherProduct($product->id,$product->img[$i],$paths[$i],$i);
                 $result = $conn->query($sql);
                 echo "Success";
             }
+        }
         }
         catch (Exception $e){
             echo null;
@@ -364,6 +360,30 @@
         }
         $conn->close();
     }
+
+    if (isset($_POST['updateStatusHide'])){
+        try{
+            // Check connection
+            if ($conn->connect_error) {
+            die("Connection failed: " . $conn->connect_error);
+            }
+            else{
+                
+                header("Content-Type: application/json; charset=UTF-8");
+                $product=json_decode($_POST['updateStatusHide']);
+               
+                $sql = "UPDATE products SET hide='".$product->status."' WHERE id='".$product->pid."'";
+                
+                $result = $conn->query($sql);
+                echo "Success";
+                
+            }
+        }
+        catch (Exception $e){
+            echo null;
+        }
+        $conn->close();
+    }
     
     if (isset($_POST['getLocation'])){
         try{
@@ -374,7 +394,7 @@
             }
             //$sql=$_GET['sql'];
             else{
-                $sql = "SELECT * FROM location";
+                $sql = "SELECT location.* FROM bills LEFT OUTER JOIN location ON location.pid=bills.lid WHERE location.pid is not null ";
                 $result = $GLOBALS['conn']->query($sql);
                 
                 if ($result->num_rows > 0) {
@@ -384,6 +404,40 @@
                     //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
                     array_push($arr,array(
                         'lid'=>$row["pid"],
+                        'name'=>$row["name"],
+                    ));
+                }
+                echo json_encode($arr);
+                } else {
+                return null;
+                }
+            }
+        }
+        catch (Exception $e){
+            return null;
+        }
+        
+    }
+
+    if (isset($_POST['getCategoriesProduct'])){
+        try{
+            // Check connection
+            if ($GLOBALS['conn']->connect_error) {
+            die("Connection failed: " . $GLOBALS['conn']->connect_error);
+
+            }
+            //$sql=$_GET['sql'];
+            else{
+                $sql = "SELECT * FROM categories";
+                $result = $GLOBALS['conn']->query($sql);
+                
+                if ($result->num_rows > 0) {
+                // output data of each row
+                $arr=array();
+                while($row = $result->fetch_assoc()) {
+                    //$id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$cid,$type
+                    array_push($arr,array(
+                        'cid'=>$row["cid"],
                         'name'=>$row["name"],
                     ));
                 }

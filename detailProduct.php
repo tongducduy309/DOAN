@@ -18,19 +18,13 @@
     for ($i=0;$i<$parent;$i++)
     $path.='../';
     include($path.'./assets/component/header.php');
-    $productView=null;
     if (isset($_GET['pid']))
     {
       $pid=$_GET['pid'];
-    
-      foreach ($products as $product){
-        if ($product->id==$pid){
-          $productView=$product.'';
-          break;
-        }
-      }
       
-    }
+      
+      
+    
     
     ?>
     <div class="banner_title" style="background:url(./assets/img/bg-breadcrumb.webp) no-repeat">
@@ -101,13 +95,9 @@
         <div class="container">
             <div>
             <h3 class="title" style="width:100%">THÔNG TIN CHI TIẾT</h3>
-            <p>🌿🌿🌿 SỔ VỞ ĐÁNG YÊU - HỌC TẬP THÊM PHIÊUUUUU 💕💕💕</p>
-            <p>✔Size: Khổ A5( 20,7cm * 14cm) gồm 120 trang giấy dày dặn </p>
-            <p>✔ Chất liệu: giấy chống lóa mắt cao cấp, không gây mỏi mắt khi nhìn lâu</p>
-            <p>✔Bìa của quyển sổ/vở là bìa giấy cứng cáp, chắc chắn. Đặc biệt được in hình thù siêu dễ thương kết hợp màu sắc tươi sáng, trẻ trung</p>
-            <p>👉👉đảm bảo giúp chúng mình có hứng thú, động lực hơn cũng như giảm Stress khi học tập và làm việc các </p>
-            <p>❎❎ Mỗi phân loại sản phẩm có 4 hình, các cậu muốn chọn hình theo sở thích có thể inbox báo shop mẫu nhaaaa😘</p>
-            <p>👉👉 Sổ/vở xinh giá lại siêu hạt dẻ... Các cậu nhanh tay rinh em ấy về nhà thui nàoooo😘</p>
+            <div class="description" id="descriptionDetailProduct">
+
+            </div>
             </div>
         </div>
     </div>
@@ -136,7 +126,11 @@
     <script src="./assets/vendor/jquery/jquery.js"></script>
     <script src="./assets/js/js_detailProduct.js"></script>
     <?php
-    echo '<script type="text/javascript">loadProduct("'.$productView.'");</script>'; 
+    echo '<script type="text/javascript">getDetailProduct("'.$pid.'");</script>'; 
+    }
+    else {
+      echo '<script type="text/javascript">window.location="allProducts.php"</script>'; 
+    }
     ?>
     
     

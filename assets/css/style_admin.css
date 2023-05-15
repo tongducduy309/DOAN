@@ -1,6 +1,5 @@
 body{
     font-family: 'Yanone Kaffeesatz', sans-serif !important;
-    overflow: hidden;
 }
 li{
     list-style: none;
@@ -111,6 +110,7 @@ select[class="box"]{
     background-color: #fff;
     border: none;
     box-shadow: 0 7px 25px rgba(0, 0, 0,0.2);
+    height: 50px;
     
 }
 
@@ -367,12 +367,32 @@ background-color: #242424;
     align-items: center;
 }
 
+
 .imgInfoProduct img{
     border: 1px solid rgba(31,38,67,0.1);
     padding: 10px;
     width: 300px;
     height: 300px;
     object-fit: contain;
+    
+}
+
+.imgOtherInfoProduct{
+    margin-bottom: 10px;
+    margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.imgOtherInfoProduct img{
+    border: 1px solid rgba(31,38,67,0.1);
+    padding: 10px;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    cursor: pointer;
 }
 
 .btnChooseImg{
@@ -492,7 +512,7 @@ background-color: #242424;
     width: 100%;
     box-shadow: 0 7px 25px rgba(0, 0, 0,0.08);
     border-radius: 10px;
-    padding: 20px;
+    padding: 5px 20px;
     margin-bottom: 20px;
 }
 
@@ -553,5 +573,75 @@ select[class="box"]{
     user-select: none;
 }
 
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 31px;
+    height: 20px;
+  }
+  
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  /* The slider */
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 14px;
+    left: 1px;
+    bottom: 0.7px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  input:checked + .slider {
+    background-color: #2196F3;
+  }
+  
+  input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+  }
+  
+  input:checked + .slider:before {
+    -webkit-transform: translateX(15px);
+    -ms-transform: translateX(15px);
+    transform: translateX(15px);
+  }
+  
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 1000px;
+  }
+  
+  .slider.round:before {
+    border-radius: 50%;
+  }
 
+  .toastnew{
+    position: fixed;
+    right: 5px;
+    width: max-content;
+    height: max-content;
+    top: 20px;
+    z-index: 100;
+}
 

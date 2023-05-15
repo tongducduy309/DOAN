@@ -12,29 +12,29 @@ function registerForm(){
 
 function login(){
     inputs=document.querySelectorAll(".group input");
-    var xmlhttp = new XMLHttpRequest();
-    xmlhttp.onreadystatechange = function() {
-        if (this.readyState == 4) {
-            var rs =this.response;
-            console.log(this.responseText);
-            if(rs!=''){
-                document.querySelector(".toastnew").innerHTML=`<div class="alert alert-success" role="alert">
-                <i class="bi bi-check-circle-fill" role="img" aria-label="Success:"></i> Chào bạn, bạn đã đang nhập tài khoản thành công
-                </div>`;
-                setTimeout(()=>{
-                    window.location="./index.php";
-                },2000)
-            }
-            else {
-                document.querySelector(".toastnew").innerHTML=`<div class="alert alert-danger" role="alert">
-                <i class="bi bi-check-circle-fill" role="img" aria-label="Success:"></i> Tài khoản hoặc Mật khẩu không chính xác
-                </div>`;
-            }
-            
+
+    const dbParam=JSON.stringify({username:inputs[0].value,password:inputs[1].value});
+
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        console.log(this.responseText);
+        if(this.responseText){
+            document.querySelector(".toastnew").innerHTML=`<div class="alert alert-success" role="alert">
+            <i class="bi bi-check-circle-fill" role="img" aria-label="Success:"></i> Chào bạn, bạn đã đang nhập tài khoản thành công
+            </div>`;
+            setTimeout(()=>{
+                window.location="./index.php";
+            },2000)
         }
-    };
-    xmlhttp.open("GET", "./assets/php/connectUser.php?login=1&username="+inputs[0].value+"&password="+inputs[1].value, true);
-    xmlhttp.send();
+        else {
+            document.querySelector(".toastnew").innerHTML=`<div class="alert alert-danger" role="alert">
+            <i class="bi bi-check-circle-fill" role="img" aria-label="Success:"></i> Tài khoản hoặc mật khẩu không chính xác
+            </div>`;
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/connectUser.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("login="+dbParam);
     
 }
 

@@ -47,10 +47,14 @@
     background-color: #9b161d;
 }
 
+#viewProduct .img img{
+    width: 100%;
+}
+
 
 .imgOther{
     display: flex;
-    justify-content: space-between;
+    justify-content: left;
     width: 100%;
 }
 .imgOther img{

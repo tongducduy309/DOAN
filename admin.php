@@ -26,6 +26,7 @@
     <div id="modalGroup">
         
         </div>    
+    <div class="toastnew"></div>
     <div class="contain">
         <div class="leftPage" data-aos="fade-right">
             <h1 class="titleHead" style="text-transform: uppercase;"><?php echo $position?></h1>
@@ -33,6 +34,7 @@
                 
                 <div class="buttonTab show" onclick="changeForm(0)">
                     <span>QUẢN LÝ ĐƠN HÀNG</span>
+                    
                 </div>
                 
                 <div class="buttonTab" onclick="changeForm(1)">
@@ -59,7 +61,11 @@
                 
                 <div class="form history">
                     <div class="row groupBtnStatus">
-                        <div class="col-md-2 btnStatus active" onclick="changeStatus(0)">
+                        <div class="col-md-1 btnStatus active" onclick="changeStatus(-1)">
+                            <span>Tất cả</span>
+                            <span class="count"></span>
+                        </div>
+                        <div class="col-md-2 btnStatus" onclick="changeStatus(0)">
                             <span>Chờ xác nhận</span>
                             <span class="count"></span>
                         </div>
@@ -75,7 +81,7 @@
                             <span>Đã giao</span>
                             <span class="count"></span>
                         </div>
-                        <div class="col-md-2 btnStatus" onclick="changeStatus(4)">
+                        <div class="col-md-1 btnStatus" onclick="changeStatus(4)">
                             <span>Đã hủy</span>
                             <span class="count"></span>
                         </div>
@@ -128,8 +134,32 @@
                     </div>
                 </div>
                 <div class="form wareHouse show">
-                    <div class="btnAddProduct" onclick="changeForm(6)">
-                        <h3>+</h3>
+                    <div style="display: flex;">
+                       <div style="height: 50px;display:flex">
+                            <div class="btnAddProduct" onclick="changeForm(6)">
+                                <h3>+</h3>
+                            </div>
+                            <select name="" class="box" id="optionStatusProducts" style="margin:0 10px">
+                            
+                                <option value="0">Tất cả trạng thái</option>
+                                <option value="1">Còn hàng</option>
+                                <option value="2">Sắp hết hàng</option>
+                                <option value="3">Hết hàng</option>
+                            </select>
+                            <select name="" class="box" id="optionCategoriesProduct"  style="margin:0 10px"></select>
+                       </div>
+                        
+                        
+                        
+                        <div class="box" style="width:20%;margin-left: 30px;">
+                            <div class="contentBox">
+                                <div class="leftBox">
+                                    <h2 id="amountOfProductWarehouse">0</h2>
+                                    <span>SẢN PHẨM</span>
+                                </div>
+                                <i class="fa-light fa-box-check"></i>
+                            </div>
+                        </div>
                     </div>
                     <h4 class="titleHead_2">DANH SÁCH SẢN PHẨM</h4>
                     <div id="contentListProduct">

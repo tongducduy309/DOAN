@@ -41,6 +41,8 @@
 
   </div>
 
+  <div class="toastnew"></div>
+
   <div style="position:relative;margin: 20px 0;display: flex;justify-content: center;">
     <div action="false" class="login show form" >
       <div class="head">
@@ -94,7 +96,7 @@
         <div class="group">
           <span style="color:red"><strong style="color: #000;">HỌ VÀ TÊN</strong>*
           </span>
-          <input type="tẽt" placeholder="Nhập mật khẩu">
+          <input type="text" placeholder="Nhập mật khẩu">
         </div>
         <div class="group">
           <span style="color:red"><strong style="color: #000;">SỐ ĐIỆN THOẠI</strong>*

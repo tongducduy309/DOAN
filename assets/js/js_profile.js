@@ -8,7 +8,6 @@ function logout(){
 
 function saveInfo(data){
     
-   
     const dbParam = JSON.stringify(data);
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
@@ -22,7 +21,40 @@ function saveInfo(data){
 var forms=document.querySelectorAll(".form");
 var tabs=document.querySelectorAll(".tabs .tab");
 var formCurrent=0;
+function getBill(){
+    let cookie=JSON.parse(getCookie('kdkuid'));
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            bills=JSON.parse(this.responseText);
+           
+            setNumForBill(bills);
+
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getBill="+cookie.uid);
+}
+
+function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for(let i = 0; i <ca.length; i++) {
+      let c = ca[i];
+      while (c.charAt(0) == ' ') {
+        c = c.substring(1);
+      }
+      if (c.indexOf(name) == 0) {
+        return c.substring(name.length, c.length);
+      }
+    }
+    return "";
+  }
 function changeForm(index){
+    if (index==2) getBill();
     if (formCurrent!=index){
         tabs.forEach((item, key) => {
             item.classList.remove('show');
@@ -112,32 +144,10 @@ function changeStatus(status){
 }
 
 
-function convertBills(bs){
+function setNumForBill(bills){
     let counts=[0,0,0,0,0,0]
-    if (bs=='') bills=[];
-    else{
-        let bill=bs.split("||");
-        for (let b of bill){
-            let bi=b.split("//");
-            bills.push({
-                uid:bi[0],
-                id:bi[1],
-                qty:bi[2],
-                value:bi[3],
-                status:bi[4],
-                nameCustomer:bi[5],
-                phoneCustomer:bi[6],
-                addressCustomer:bi[7],
-                email:bi[8],
-                date:bi[9],
-                datePaid:bi[10],
-                method:bi[11],
-                temp:bi[12],
-                feeTransport:bi[13],
-            })  
-            counts[bi[4]]++;
-            console.log(bi[13]);
-        }
+    for (let b of bills){  
+        counts[b.status]++;
     }
     let i=0;
     for (let btn of btnStatus){
@@ -145,6 +155,7 @@ function convertBills(bs){
         btn.querySelector('.count').innerHTML=counts[i];
         i++;
     }
+    changeStatus(0);
     
     
   
@@ -199,8 +210,7 @@ function chooseBill(bid,index){
     
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
-        let products=convertProducts(this.responseText);
-        console.log(products);
+        let products=JSON.parse(this.responseText);
         renderDetailBill(index,products);
         changeForm(3);
       }
@@ -214,7 +224,6 @@ var selectedBill;
 
 function renderDetailBill(index,products){
     let bill=viewBill[index];
-    console.log(bill);
     selectedBill=bill.id;
     let form = document.querySelector('.detailBill');
     div='';
@@ -245,11 +254,11 @@ function renderDetailBill(index,products){
             </div>
             <div class="content">
                 <div style="display: flex;width:100%">
-                    <strong id="nameCustomer">`+bill.nameCustomer+`</strong>
-                    <span id="phoneCustomer">`+bill.phoneCustomer+`</span>
+                    <strong id="nameCustomer">`+bill.name+`</strong>
+                    <span id="phoneCustomer">`+bill.phone+`</span>
                 </div>
                 <div style="display: flex;width:100%">
-                    <span id="addressCustomer">`+bill.addressCustomer+`</span>
+                    <span id="addressCustomer">`+bill.address+`</span>
                 </div>
                 
             </div>
@@ -309,12 +318,49 @@ function cancelBill(){
     const dbParam = JSON.stringify({bid:selectedBill,status:4});
     const xmlhttp = new XMLHttpRequest();
     xmlhttp.onload = function() {
-        window.location.reload();
+        changeForm(2);
         }
     xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xmlhttp.send("updateStatusBill=" + dbParam);
     
 }
+getLocation();
+
+function getLocation(){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        loadLoacation(JSON.parse(this.responseText));
+       // console.log(JSON.parse(this.responseText));
+        }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getLocation=1");
+    
+}
+
+function loadLoacation(locations){
+    let cookie=JSON.parse(getCookie('kdkuid'));
+    let select = document.getElementById('selectLocation');
+    select.innerHTML='';
+    for (let location of locations)
+    
+    select.innerHTML+='<option value="'+location.lid+'" '+((cookie.lid==location.lid)?'selected':'')+'>'+location.name+'</option>';
+    // select.addEventListener("change",()=>{
+    //     updateLocation(cookie,select.value);
+    // })
+}
+
+// function updateLocation(cookie,value){
+//     cookie.lid=value;
+//     const dbParam = JSON.stringify(cookie);
+//     const xmlhttp = new XMLHttpRequest();
+//     // xmlhttp.onload = function() {
+        
+//     //     }
+//     xmlhttp.open("POST", "./assets/php/connectUser.php");
+//     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+//     xmlhttp.send("updateLocation=" + dbParam);
+// }
 
 

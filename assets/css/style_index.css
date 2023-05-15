@@ -407,29 +407,12 @@
 }
 
 
-@media only screen and (min-width: 1281px) {
-    .service{
-        height: 75vh;
-    }
-  }
 
-@media only screen and (max-width: 1280px) {
-.service{
-    height: 120vh;
-}
-}
 
 .formSubmitEmail{
-    position: absolute;
-    bottom: -40%;
-    left: 50%;
-    transform: translateX(-50%);
     background-color: #9c8350;
-    border-radius: 100px 0 100px 0;
-    width: 80%;
-    height: 200px;
-    z-index: 1000;
-    padding-top: 30px;
+    width: 100%;
+    padding: 30px 0;
 }
 
 .submitEmail{
@@ -437,9 +420,6 @@
     display: flex;
     justify-content: space-around;
     margin-top: 20px;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
 }
 
 .submitEmail .input{

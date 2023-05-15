@@ -5,30 +5,23 @@ var btnNextPage=document.querySelector('.pagination .next');
 var btnPreviousPage=document.querySelector('.pagination .previous');
 var categories = [],prices=null,roots=[],sort=null,key='all',priceCustom=false;
 
-function convertProducts(pdts){
-    //console.log(pdts);
     
-    let products=pdts.split("||");
-    for (let pdt of products){
-        let p=pdt.split("//");
-        // $id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$descriptionShort,$cid,$type
-        product.push({
-            id:p[0],
-            name:p[1],
-            price:p[2],
-            percentSale:p[3],
-            img:p[4],
-            qty:p[6],
-            cid:p[10]
-        })  
-    }
-    
-    
-    //console.log(product);
-    //
-    
-    
-  
+
+
+  function getProduct(data){
+
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        if (this.responseText)
+        {
+            product=JSON.parse(this.responseText);
+            if (data==1) setView(1);
+            else loadProductFromFilter(data)
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getProduct=1");
   }
 
   function setViewIndex(index){
@@ -56,7 +49,7 @@ function setView(product,index){
             for (let j = 0; j < arr.length; j++){
                 count++;
                 row.innerHTML+= `
-                <div class="item col-md-4" onclick="goPage('./detailProduct.php?pid=`+arr[j].id+`')">
+                <div class="item col-md-4" onclick="goPage('./detailProduct.php?pid=`+arr[j].id.replace('#','%23')+`')">
                     <img src="`+arr[j].img+`" alt="SP">
                     <div class="name"><span>`+arr[j].name+`</span></div>
                     <div class="groupPrice">
@@ -162,20 +155,20 @@ function getFilter(){
 
 }
 
-function loadProductFromFilter(k,cids,ps,s){
-   
-    if (cids!='none')
+function loadProductFromFilter(data){
+    
+    if (data.cids!='none')
     {
-        categories=cids.split(",");
+        categories=data.cids.split(",");
         let inputsCategory = document.querySelectorAll('input[name=category]');
         for (let input of inputsCategory){
             if (findInArray(categories,input.value)) input.checked=true;
         }
     }
     else categories=[];
-    key=k;
-    prices=ps;
-    sort=s;
+    key=data.key;
+    prices=data.prices;
+    sort=data.sort;
     let inputsPrices = document.querySelectorAll('input[name=price]');
     for (let input of inputsPrices){
         if (prices==input.value) input.checked=true;

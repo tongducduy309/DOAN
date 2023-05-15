@@ -1,3 +1,17 @@
+function getDetailProduct(id){
+    const xmlhttp = new XMLHttpRequest();
+    xmlhttp.onload = function() {
+        //console.log(this.responseText);
+        if (this.responseText)
+        {
+            getImageOther(JSON.parse(this.responseText));
+            
+        }
+      }
+    xmlhttp.open("POST", "./assets/php/connectDB.php");
+    xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xmlhttp.send("getDetailProduct="+id);
+}
 function statusToWord(s){
 
     switch(s){
@@ -14,32 +28,31 @@ function statusToWord(s){
 function splitString(s,x){
     return s.split(x);
 }
+function getImageOther(data){
+    //console.log(data.id);
+     const xmlhttp = new XMLHttpRequest();
+     xmlhttp.onload = function() {
+         //console.log(this.responseText);
+         if (this.responseText)
+         {
+             let imgOther= JSON.parse(this.responseText);
+             data['imgOther']=imgOther;
+             loadProduct(data);
+ 
+         }
+       }
+     xmlhttp.open("POST", "./assets/php/connectDB.php");
+     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+     xmlhttp.send("getImageOther="+data.id);
+ }
+ var product;
 function loadProduct(pdt){
-    let p=pdt.split("//");
-    console.log(p);
-    console.log(pdt);
-        // $id,$name,$price,$percentSale,$img,$root,$qty,$status,$description,$descriptionShort,$cid,$type
-    p[7]=statusToWord(p[7]);
-    let product={
-        id:p[0],
-        name:p[1],
-        price:p[2],
-        percentSale:p[3],
-        img:p[4],
-        imgOther:splitString(p[12],','),
-        root:p[5],
-        qty:p[6],
-        status:p[7],
-        description:p[8],
-        descriptionShort:p[9],
-        cid:p[10]
-        } 
-    //
-    console.log(product.imgOther);
+    
+    product=pdt;
     let imgOther='';
     for (let i=0;i<product.imgOther.length;i++) {
-        if (i==0) imgOther='<img src="'+product.imgOther[i]+'" alt="" class="active">'
-        else imgOther+='<img src="'+product.imgOther[i]+'" alt="">'
+        if (i==0) imgOther='<img src="'+product.imgOther[i].img+'" alt="" class="active" onclick="changeMainImg('+i+')">'
+        else imgOther+='<img src="'+product.imgOther[i].img+'" alt="" onclick="changeMainImg('+i+')">'
     }
     var view=document.getElementById('viewProduct');
     view.innerHTML=` <div class="previewProduct">
@@ -48,7 +61,7 @@ function loadProduct(pdt){
         <div class="tick_favorite">
             <i class="fa-light fa-heart"></i>
         </div>
-        <img src="`+product.img+`" alt="">
+        <img src="`+product.img+`" alt="" id="imgMain">
     </div>
     <div class="imgOther">
         `+imgOther+`
@@ -70,7 +83,7 @@ function loadProduct(pdt){
     </div>
     <div class="block">
         <p>Tình trạng:</p>
-        <p class="content">`+product.status+`</p>
+        <p class="content">`+statusToWord(product.status)+`</p>
     </div>
     <div class="descriptionShort">
         <p>`+product.descriptionShort+`</p>
@@ -86,13 +99,13 @@ function loadProduct(pdt){
     <div class="row groupCount">
         <p class="col-md-4" style="font-weight: 600;padding:0;">Số lượng:</p>
         <div class="row count col-md-5">
-            <div class="btnSub col-md-2"><i class="fa-light fa-minus"></i></div>
-            <input type="text" class="col-md-8" value="1">
-            <div class="btnAdd col-md-2"><i class="fa-light fa-plus"></i></div>
+            <div class="btnSubDetailProduct col-md-2" onclick="subQty()"><i class="fa-light fa-minus"></i></div>
+            <input type="text" class="col-md-8" value="1" id="inputQtuDetailProduct" readonly>
+            <div class="btnAddDetailProduct col-md-2" onclick="addQty()"><i class="fa-light fa-plus"></i></div>
         </div>
     </div>
     <div class="groupButton">
-        <div class="buttonAddCart">
+        <div class="buttonAddCart" onclick="addToCart('`+product.id+`')">
             Thêm vào giỏ hàng
         </div>
         <div class="buttonBuy">
@@ -114,5 +127,67 @@ function loadProduct(pdt){
             <p>Nhập mã <i style="font-weight: 600;font-style: italic;">AIRPAY024, giảm ngay 10%, đơn hàng từ 0đ, thanh toán qua ví AirPay</i></p>
         </div>
     </div>
-</div>`
+</div>`;
+document.getElementById('descriptionDetailProduct').innerHTML=product.description;
 }
+
+function changeMainImg(index){
+    let imgs=document.querySelectorAll('.imgOther img');
+    imgs.forEach((item, key) => {
+        item.classList.remove('active');
+        if (key == index) {
+            item.classList.add('active');
+        }
+        });
+    document.getElementById('imgMain').src=product.imgOther[index].img;
+}
+
+function addQty(){
+    let input=document.getElementById('inputQtuDetailProduct');
+    let value=input.value;
+    value++;
+    input.value=value;
+}
+
+function subQty(){
+    let input=document.getElementById('inputQtuDetailProduct');
+    let value=input.value;
+    if (value>1)
+    value--;
+    input.value=value;
+}
+
+function addToCart(pid){
+    let cookie=JSON.parse(getCookie('kdkuid'));
+    let input=document.getElementById('inputQtuDetailProduct');
+   // console.log({uid:cookie.uid+"",pid:pid,qty:input.value});
+    const dbParam=JSON.stringify({uid:cookie.uid+"",pid:pid,qty:input.value});
+  
+      const xmlhttp = new XMLHttpRequest();
+      xmlhttp.onload = function() {
+          if (this.responseText)
+          {
+              console.log(this.responseText);
+              getCart();
+          }
+        }
+      xmlhttp.open("POST", "./assets/php/connectDB.php");
+      xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+      xmlhttp.send("addToCart="+dbParam);
+  }
+
+  function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for(let i = 0; i <ca.length; i++) {
+      let c = ca[i];
+      while (c.charAt(0) == ' ') {
+        c = c.substring(1);
+      }
+      if (c.indexOf(name) == 0) {
+        return c.substring(name.length, c.length);
+      }
+    }
+    return "";
+  }
