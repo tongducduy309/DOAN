@@ -173,7 +173,7 @@
                   <img src="'.$product->img.'" alt="">
                 </div>
                 <a class="forYou-name_product">
-                  Vở viết kẻ ngang nhiều hình siêu ngộ nghĩnh
+                '.$product->name.'
                 </a>
                 <div class="forYou-price">
                   <span class="forYou-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>

@@ -43,11 +43,11 @@
 
 .highlight-container{
     position: relative;
+    background-color: #f0d8a9!important;
     width: 90%;
-    height: 90vh;
-    padding: 0 20px;
-    padding-bottom: 20px;
+    padding: 20px 20px;
     overflow: hidden;
+    border-radius: 10px;
     
 }
 
@@ -132,23 +132,25 @@
     cursor: pointer;
     user-select: none;
     margin: 0 10px;
+    width: 25%;
 }
 
 .highlight-item_products{
-    width: var(--widthItem);
+    width: 25%;
     height: 90%;
-    margin: 0 var(--marginVer);
+    margin: 0 10px;
     overflow: hidden;
     position: relative;
     cursor: pointer;
     user-select: none;
+    
 
 }
 
 .forYou-item_products{
-    width: var(--widthItem);
+    width: 25%;
     height: 90%;
-    margin: 0 var(--marginVer);
+    margin: 0 10px;
     overflow: hidden;
     position: relative;
     cursor: pointer;

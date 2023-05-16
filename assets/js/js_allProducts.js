@@ -1,6 +1,7 @@
 
 var product=[],view,indexCurrent=1,totalPage=1;
 var page=document.querySelectorAll('.pagination .groupPage .page');
+console.log(page);
 var btnNextPage=document.querySelector('.pagination .next');
 var btnPreviousPage=document.querySelector('.pagination .previous');
 var categories = [],prices=null,roots=[],sort=null,key='all',priceCustom=false;
@@ -37,7 +38,7 @@ function setView(product,index){
     var list=document.getElementById('listProduct');
     list.innerHTML='';
     if (product.length>12)
-    totalPage=parseInt(product.length/12);
+    totalPage=product.length/12;
     else totalPage=1;
     
     for (let i = index*12-12; i < index*12; i += 3) {
@@ -65,10 +66,12 @@ function setView(product,index){
         }
       }
     if ( list.innerHTML=='') list.innerHTML='<h5 style="text-align: center;">Không tìm thấy kết quả</h5>';
-    countProduct.innerHTML=count;
+    countProduct.innerHTML=product.length;
     let groupPage= document.getElementById("groupPage");
     groupPage.innerHTML='';
-    for (let i=1;i<=totalPage;i++) groupPage.innerHTML+='<div class="page btnP active" onclick="goPageInPagination('+i+')"><span>1</span></div>';
+    for (let i=1;i<=Math.ceil(totalPage);i++) 
+    if (i==1) groupPage.innerHTML+='<div class="page btnP active" onclick="goPageInPagination('+i+')"><span>'+i+'</span></div>';
+    else groupPage.innerHTML+='<div class="page btnP" onclick="goPageInPagination('+i+')"><span>'+i+'</span></div>';
     checkActiveBtnPagiantion();
 }
 
@@ -199,7 +202,7 @@ function checkActiveBtnPagiantion(){
         btnPreviousPage.style.color='#000';
         btnPreviousPage.style.fontSize='1rem';
     }
-    if (indexCurrent==totalPage) {
+    if (indexCurrent==Math.ceil(totalPage)) {
         btnNextPage.style.backgroundColor='transparent';
         btnNextPage.style.color='#5b5b5e';
         btnNextPage.style.fontSize='0.8rem';
@@ -213,6 +216,7 @@ function goPageInPagination(index){
     indexCurrent=index;
     getFilter();
     checkActiveBtnPagiantion();
+    page=document.querySelectorAll('.pagination .groupPage .page');
     page.forEach((item, key) => {
         item.classList.remove('active');
         if (key == index-1) {
