@@ -55,9 +55,9 @@
       </div>
       <div class="content">
         <div class="group">
-          <span style="color:red"><strong style="color: #000;" #emailInput>EMAIL</strong>*
+          <span style="color:red"><strong style="color: #000;" #emailInput>TÀI KHOẢN</strong>*
           </span>
-          <input type="text" placeholder="Nhập địa chỉ email">
+          <input type="text" placeholder="Tên đăng nhập">
         </div>
         <div class="group">
           <span style="color:red"><strong style="color: #000;" #passwordInput>MẬT KHẨU</strong>*
@@ -96,7 +96,7 @@
         <div class="group">
           <span style="color:red"><strong style="color: #000;">HỌ VÀ TÊN</strong>*
           </span>
-          <input type="text" placeholder="Nhập mật khẩu">
+          <input type="text" placeholder="Nhập họ tên">
         </div>
         <div class="group">
           <span style="color:red"><strong style="color: #000;">SỐ ĐIỆN THOẠI</strong>*

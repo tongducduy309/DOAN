@@ -53,7 +53,7 @@
             else{
                 header("Content-Type: application/json; charset=UTF-8");
                 $login=json_decode($_POST['login']);
-                $sql = "SELECT * FROM users WHERE username='".$login->username."' AND password='".$login->password."'";
+                $sql = "SELECT * FROM users WHERE username='".$login->username."' AND password='".$login->password."' AND status=0";
                 $result = $conn->query($sql);
                 
                 if ($result->num_rows > 0) {
@@ -92,7 +92,7 @@
             else{
                 header("Content-Type: application/json; charset=UTF-8");
                 $user=json_decode($_POST['updateus']);
-                $sql = "UPDATE users SET name='".$user->name."' ,phone='".$user->phone."' ,email='".$user->email."' ,address='".$user->address."', lid='".$user->lid."' WHERE uid='".$user->uid."'";
+                $sql = "UPDATE users SET name='".$user->name."' ,phone='".$user->phone."' ,email='".$user->email."' ,address='".$user->address."', lid='".$user->lid."', password='".$user->password."' WHERE uid='".$user->uid."'";
                 setCookieData($user);
                 $result = $conn->query($sql);
                 

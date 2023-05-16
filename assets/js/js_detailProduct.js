@@ -108,7 +108,7 @@ function loadProduct(pdt){
         <div class="buttonAddCart" onclick="addToCart('`+product.id+`')">
             Thêm vào giỏ hàng
         </div>
-        <div class="buttonBuy">
+        <div class="buttonBuy" onclick="Buy('`+product.id+`')">
             Mua ngay
         </div>
     </div>
@@ -175,6 +175,11 @@ function addToCart(pid){
       xmlhttp.open("POST", "./assets/php/connectDB.php");
       xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
       xmlhttp.send("addToCart="+dbParam);
+  }
+  function Buy(pid){
+    addToCart(pid);
+    window.location='payment.php';
+    
   }
 
   function getCookie(cname) {

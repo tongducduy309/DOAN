@@ -307,7 +307,7 @@
                     $image = str_replace(' ','+',$product->path[0]); 
                 $sql="DELETE FROM `imagestore` WHERE pid='".$product->id."'";
                 $result = $conn->query($sql);
-                $sql = "UPDATE `products` SET `name`='".$product->name."',`price`='".$product->price."',`percentSale`='".$product->percentSale."',`img`='".$image."',`root`='".$product->root."',`quantity`='".$product->qty."',`status`='".$product->status."',`description`='".$product->description."',`descriptionShort`='".$product->descriptionShort."',`cid`='".$product->cid."',`type`='' WHERE id='".$product->id."'";
+                $sql = "UPDATE `products` SET `name`='".$product->name."',`price`='".$product->price."',`percentSale`='".$product->percentSale."',`img`='".$image."',`root`='".$product->root."',`quantity`='".$product->qty."',`status`='".$product->status."',`description`='".$product->description."',`descriptionShort`='".$product->descriptionShort."',`cid`='".$product->cid."',`type`=".$product->type."' WHERE id='".$product->id."'";
                 $paths=$product->path;
                 for ($i=0;$i<count($paths);$i++)
                     addImageOtherProduct($product->id,$product->img[$i],$paths[$i],$i);

@@ -11,8 +11,8 @@ function registerForm(){
 }
 
 function login(){
-    inputs=document.querySelectorAll(".group input");
-
+    inputs=document.querySelectorAll(".login .group input");
+    console.log(123)
     const dbParam=JSON.stringify({username:inputs[0].value,password:inputs[1].value});
 
     const xmlhttp = new XMLHttpRequest();
@@ -28,7 +28,7 @@ function login(){
         }
         else {
             document.querySelector(".toastnew").innerHTML=`<div class="alert alert-danger" role="alert">
-            <i class="bi bi-check-circle-fill" role="img" aria-label="Success:"></i> Tài khoản hoặc mật khẩu không chính xác
+            <i class="bi bi-check-circle-fill" role="img" aria-label="Success:"></i> Đăng nhập thất bại
             </div>`;
         }
       }
@@ -57,7 +57,7 @@ function register(){
             let inputs=document.querySelectorAll(".group input");
             inputs[0].value=dbParam.username;
             inputs[1].value=dbParam.password;
-            login();
+            window.location.reload();
             }
         xmlhttp.open("POST", "./assets/php/connectUser.php");
         xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");

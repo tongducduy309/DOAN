@@ -103,7 +103,7 @@
                         </div>
                         <div class="block row">
                             <strong class="col-md-3">Tên tài khoản</strong>
-                            <input class="col-md-7" type="text" value="<?php echo $user->username?>">
+                            <input class="col-md-7" type="text" value="<?php echo $user->username?>" readonly>
                         </div>
                         <div class="block row" id="blockPassword">
                             <strong class="col-md-3">Mật khẩu</strong>
@@ -259,8 +259,7 @@
         function save(){
             let select = document.getElementById('selectLocation');
             if (!allow){
-                let inputs = document.querySelectorAll('.info .block input');
-                
+                let inputs = document.querySelectorAll('.block input');
               
                 let data={
                     uid:<?php echo $user->uid ?>,
@@ -268,6 +267,7 @@
                     phone:inputs[1].value,
                     email:inputs[2].value,
                     address:inputs[3].value,
+                    password:inputs[5].value,
                     lid:select.value
                 }
                 allow=!allow;

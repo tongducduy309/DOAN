@@ -37,11 +37,12 @@ function setView(product,index){
     let count=0;
     var list=document.getElementById('listProduct');
     list.innerHTML='';
-    if (product.length>12)
-    totalPage=product.length/12;
+    let n=12
+    if (product.length>n)
+    totalPage=product.length/n;
     else totalPage=1;
     
-    for (let i = index*12-12; i < index*12; i += 3) {
+    for (let i = index*n-n; i < index*n; i += 3) {
         var arr= product.slice(i, i + 3);
         if (arr.length>0){
             var row=document.createElement('div');
@@ -130,11 +131,12 @@ function comparePrice(s,price){
     }
 }
 function getFilter(){
-    var view;
-    if (key!='all') view =product.filter((p={id:String,name:String})=>p.id.toUpperCase().indexOf(key.toUpperCase())>-1||p.name.toUpperCase().indexOf(key.toUpperCase())>-1);
-    else view=product;
-    if (categories.length>0) view =product.filter((p={cid:String})=>findInArray(categories,p.cid));
+    var view=product;
+    if (key!='all') view =view.filter((p={id:String,name:String})=>p.id.toUpperCase().indexOf(key.toUpperCase())>-1||p.name.toUpperCase().indexOf(key.toUpperCase())>-1);
+   
+    if (categories.length>0) view =view.filter((p={cid:String})=>findInArray(categories,p.cid));
     if (prices!=null && prices!='all') view =view.filter((p={price:String})=>comparePrice(prices,p.price));
+    
     switch (sort){
         case 'asc':
             view.sort(function(a, b){

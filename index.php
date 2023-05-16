@@ -91,7 +91,7 @@
               </a>
               <div class="flashSale-price">
                 <span class="flashSale-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
-                <span class="flashSale-price_product">'.$product->price.'</span>
+                <span class="flashSale-price_product">'.(($product->percentSale>0)?$product->price:'').'</span>
               </div>
               <div class="flashSale-button_click-product" onclick="goPage(`./detailProduct.php?pid='.str_replace('#','%23',$product->id).'`)">
                 <i class="fa-regular fa-basket-shopping"></i>
@@ -129,7 +129,7 @@
                 </a>
                 <div class="highlight-price">
                   <span class="highlight-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
-                  <span class="highlight-price_product">'.$product->price.'</span>
+                  <span class="highlight-price_product">'.(($product->percentSale>0)?$product->price:'').'</span>
                 </div>
                 <div class="button_click-product" onclick="goPage(`./detailProduct.php?pid='.str_replace('#','%23',$product->id).'`)">
                   <i class="fa-regular fa-basket-shopping"></i>
@@ -177,7 +177,7 @@
                 </a>
                 <div class="forYou-price">
                   <span class="forYou-price_discounted_product">'.$product->price-$product->price*($product->percentSale/100).'</span>
-                  <span class="forYou-price_product">'.$product->price.'</span>
+                  <span class="forYou-price_product">'.(($product->percentSale>0)?$product->price:'').'</span>
                 </div>
                 <div class="button_click-product" onclick="goPage(`./detailProduct.php?pid='.str_replace('#','%23',$product->id).'`)">
                   <i class="fa-regular fa-gear"></i>

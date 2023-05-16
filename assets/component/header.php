@@ -31,23 +31,26 @@
         return c.substring(name.length, c.length);
       }
     }
-    return "";
+    return null;
   }
     
 
     function getCart(){
-      let cookie=JSON.parse(getCookie('kdkuid'));
-      const xmlhttp = new XMLHttpRequest();
-      xmlhttp.onload = function() {
-          if (this.responseText)
-          {
-              carts=JSON.parse(this.responseText);
-              renderCart(carts);
+      if (getCookie('kdkuid'))
+      {
+        let cookie=JSON.parse(getCookie('kdkuid'));
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = function() {
+            if (this.responseText)
+            {
+                carts=JSON.parse(this.responseText);
+                renderCart(carts);
+            }
           }
-        }
-      xmlhttp.open("POST", "./assets/php/loadDB.php");
-      xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-      xmlhttp.send("getCart="+cookie.uid);
+        xmlhttp.open("POST", "./assets/php/loadDB.php");
+        xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xmlhttp.send("getCart="+cookie.uid);
+      }
     }
 
     function updateQtyOfCart(pid,qty){

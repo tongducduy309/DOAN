@@ -49,7 +49,7 @@ function changeStatus(status){
         if (viewBill.length>0){
             document.querySelector("#tableProduct .contentTable").innerHTML='';
             for (let v of viewBill){
-                addRowTable('tableProduct',{id:v.id,date:v.date,value:v.value,status:v.status},i++);
+                addRowTable('tableProduct',{id:v.id,date:v.date,value:v.value,status:v.status,name:v.name},i++);
             }
             
         }
@@ -84,12 +84,15 @@ function addRowTable(idTable,data,index){
 
     div.className='row rowTable';
     div.innerHTML=`
-        <div class="col-md-2">
+        <div class="col-md-1">
             <span>`+index+`</span>
         </div>
         
         <div class="col-md-2">
             <span>`+data.id+`</span>
+        </div>
+        <div class="col-md-1">
+            <span>`+data.name+`</span>
         </div>
         
         <div class="col-md-2">
@@ -806,7 +809,8 @@ function saveProduct(){
         status:status,
         img:names,
         path:pathImg,
-        root:'Đang cập nhật'
+        root:'Đang cập nhật',
+        type:modifiedProduct.type
 
     });
     const xmlhttp = new XMLHttpRequest();
@@ -864,7 +868,7 @@ function account(data)
     <span class="usernameAccount">`+data.username+`</span>
     <span class="passwordAccount">`+data.password+`</span>
     <div class="statusAccount">`+
-    ((data.status==0)?`<i class="fa-regular fa-lock" onclick="updateStatusUser(`+data.uid+`,1)"></i>`:`<i class="fa-regular fa-unlock" onclick="updateStatusUser(`+data.uid+`,0)"></i>`)+`
+    ((data.status==1)?`<i class="fa-regular fa-lock" onclick="updateStatusUser(`+data.uid+`,0)"></i>`:`<i class="fa-regular fa-unlock" onclick="updateStatusUser(`+data.uid+`,1)"></i>`)+`
     </div>`
 
     document.getElementById("manageCustomer-body").appendChild(account);

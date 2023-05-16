@@ -208,21 +208,22 @@
             while($row = $result->fetch_assoc()) {
                 
                 array_push($bills,array(
-                    "uid"=>$row["uid"],
-                    "bid"=>$row["bid"],
-                    "qty"=>$row["qty"],
-                    "value"=>$row["value"],
-                    "status"=>$row["status"],
-                    "name"=>$row["nameCustomer"],
-                    "phone"=>$row["phoneCustomer"],
-                    "address"=>$row["address"],
-                    "email"=>$row["email"],
-                    "date"=>$row["date"],
-                    "datePaid"=>$row["datePaid"],
-                    "method"=>$row["method"],
-                    "temp"=>$row["temp"],
-                    "feeTransport"=>$row["feeTransport"],
-                    'dateShip'=>$row["dateShip"]
+                    'uid'=>$row["uid"],
+                    'id'=>$row["bid"],
+                    'qty'=>$row["qty"],
+                    'value'=>$row["value"],
+                    'status'=>$row["status"],
+                    'name'=>$row["nameCustomer"],
+                    'phone'=>$row["phoneCustomer"],
+                    'address'=>$row["address"],
+                    'email'=>$row["email"],
+                    'date'=>$row["date"],
+                    'dateShip'=>$row["dateShip"],
+                    'datePaid'=>$row["datePaid"],
+                    'method'=>$row["method"],
+                    'temp'=>$row["temp"],
+                    'lid'=>$row["lid"],
+                    'feeTransport'=>$row["feeTransport"]
                 ));
                 
                 

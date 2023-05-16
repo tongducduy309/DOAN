@@ -34,7 +34,7 @@ function getBill(){
 
         }
       }
-    xmlhttp.open("POST", "./assets/php/adminDB.php");
+    xmlhttp.open("POST", "./assets/php/connectDB.php");
     xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     xmlhttp.send("getBill="+cookie.uid);
 }
@@ -92,7 +92,12 @@ function changeHidePassword(){
 var allow=true;
 allowWriteInput();
 function allowWriteInput(){
-    for (let input of formInputs) input.readOnly=allow;
+    let i=0;
+    for (let input of formInputs) {
+        if (i!=4)
+        input.readOnly=allow;
+        i++;
+    }
 }
 function addRowTable(idTable,data,bid,index){
     let table = document.querySelector("#"+idTable+" .contentTable");
