@@ -1,0 +1,12 @@
+{
+    "folders": [
+		{
+			"name": "atzmaster-frontend",
+			"path": "atzmaster-frontend"
+		},
+		{
+			"name": "atzmaster-backend",
+			"path": "atzmaster-backend"
+		}
+	]
+}
